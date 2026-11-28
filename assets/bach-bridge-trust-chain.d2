@@ -1,0 +1,75 @@
+# grh-lean-bach-bridge: selected inputs to its theorems, in dependency order.
+# Drawn for this site from public facts only (repository and package names,
+# the dependency order, links). Apache-2.0, like the rest of this site.
+# Palette: Solarized Light, to sit on the site's light figure plate (green darkened to
+# #7a8c00, as in site.css, for 3:1 on base3).
+# Render: d2 --theme 0 --pad 20 bach-bridge-trust-chain.d2 bach-bridge-trust-chain.svg
+
+direction: down
+
+classes: {
+  lib: {
+    style: {
+      fill: "#eee8d5"
+      stroke: "#586e75"
+      stroke-width: 2
+      font-color: "#073642"
+      font-size: 20
+      border-radius: 6
+    }
+    width: 330
+  }
+}
+
+grh: "grh-lean\nGRH for Dirichlet L-functions,\nproved in Lean\nlsernau/grh-lean" {
+  class: lib
+  style.stroke: "#7a8c00"
+  style.stroke-width: 4
+  link: https://github.com/lsernau/grh-lean
+}
+
+used: "Selected libraries the bridge uses" {
+  grid-columns: 1
+  grid-gap: 18
+  style: {
+    fill: "#fdf6e3"
+    stroke: "#93a1a1"
+    stroke-dash: 4
+    font-color: "#073642"
+    font-size: 20
+  }
+
+  ankeny: "ankeny-grh, analytic branch\nsenamakel/conjectures-lean" {
+    class: lib
+    link: https://github.com/senamakel/conjectures-lean
+  }
+  miller: "miller-grh\nsenamakel/conjectures-lean" {
+    class: lib
+    link: https://github.com/senamakel/conjectures-lean
+  }
+  smooth: "DirichletSmoothing\nby an independent reviewer\nvendored in\nsulmone/ai-research-gpl" {
+    class: lib
+    link: https://github.com/sulmone/ai-research-gpl/tree/main/grh-lean-bach-bridge/code/DirichletSmoothing
+  }
+  pkga: "grh-lean-consequences\nsulmone/ai-research" {
+    class: lib
+    link: https://github.com/sulmone/ai-research/tree/main/grh-lean-consequences
+  }
+}
+
+bridge: "grh-lean-bach-bridge\nthe bridge theorems\nsulmone/ai-research-gpl" {
+  class: lib
+  style.fill: "#fdf6e3"
+  style.stroke: "#268bd2"
+  style.stroke-width: 4
+  link: https://github.com/sulmone/ai-research-gpl/tree/main/grh-lean-bach-bridge
+}
+
+# keep grh-lean above the libraries (invisible edge); GRH goes straight to the bridge
+grh -> used: {style.opacity: 0}
+grh -> bridge: "GRH" {
+  style: {stroke: "#586e75"; stroke-width: 2; font-color: "#073642"; font-size: 20}
+}
+used -> bridge: "combined in Lean" {
+  style: {stroke: "#586e75"; stroke-width: 2; font-color: "#073642"; font-size: 20}
+}

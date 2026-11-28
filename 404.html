@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found: research notes by Diana Sulmone</title>
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <!-- Styles are inline: GitHub Pages serves this page at any missing path,
      so a relative stylesheet link would not resolve from nested paths. -->
 <style>
-  :root { color-scheme: light dark; --paper:#f4f6f4; --ink:#1a2430; --ink-2:#4a5563; --link:#1e4c86; --rule:#c9d2cc; }
-  @media (prefers-color-scheme: dark) { :root { --paper:#151b22; --ink:#e2e7ec; --ink-2:#a9b3be; --link:#93bcf2; --rule:#34404c; } }
+  /* Solarized Dark by default, Solarized Light for a light preference (as in assets/site.css) */
+  :root { color-scheme: dark light; --paper:#002b36; --ink:#93a1a1; --ink-strong:#eee8d5; --ink-2:#8e9d9d; --link:#53a1d6; --bar:#93a1a1; --focus:#b58900; }
+  @media (prefers-color-scheme: light) { :root { --paper:#fdf6e3; --ink:#073642; --ink-strong:#002b36; --ink-2:#546b72; --link:#1a6ca0; --bar:#073642; --focus:#a37a00; } }
   body { margin:0; background:var(--paper); color:var(--ink);
          font-family: Charter, "Bitstream Charter", "Sitka Text", "Iowan Old Style", Cambria, "Noto Serif", Georgia, serif;
          font-size:1.125rem; line-height:1.6; }
   main { max-width:36rem; margin:0 auto; padding:5rem 1.25rem; }
-  h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; }
-  .rule { border-top:2px solid var(--ink); margin:1.4rem 0 1rem; width:12rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; color:var(--ink-strong); }
+  .rule { border-top:2px solid var(--bar); margin:1.4rem 0 1rem; width:12rem; }
   a { color:var(--link); text-underline-offset:0.18em; }
-  a:focus-visible { outline:3px solid var(--link); outline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
   ul { padding-left:1.2rem; }
   p.small { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:0.85rem; color:var(--ink-2); }
 </style>
@@ -30,7 +31,10 @@
   <div class="rule" aria-hidden="true"></div>
   <ul>
     <li><a href="/">Go to the home page of this site</a></li>
+    <li><a href="https://github.com/sulmone/ai-research">Open sulmone/ai-research on GitHub</a></li>
+    <li><a href="https://github.com/sulmone/ai-research-gpl">Open sulmone/ai-research-gpl on GitHub</a></li>
   </ul>
+  <p class="small">The repositories are the source of truth for every project.</p>
 </main>
 </body>
 </html>

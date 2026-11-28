@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects: research notes by Diana Sulmone</title>
+<meta name="description" content="Nine projects across two repositories on conditional discrete-logarithm algorithms, model-relative barriers, a paper-proved factoring bound using grh-lean, Lean consequences of GRH, a sharp Miller cutoff and independent Lean kernel checks: status, assumptions, limits, and links to papers and code.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#fdf6e3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#002b36" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+
+<header class="masthead">
+  <a class="name" href="index.html">Diana Sulmone</a>
+  <nav aria-label="Site">
+    <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="index.html#next">What&#8217;s next</a></li>
+      <li><a href="checking.html">How it is checked</a></li>
+      <li><a href="index.html#disclosure">AI disclosure</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero hero-plain" aria-labelledby="title">
+  <h1 id="title">Projects</h1>
+  <p class="lede">Seven projects are in <a href="https://github.com/sulmone/ai-research">sulmone/ai-research</a>, and two more, which build on GPL-3.0 sources, are in <a href="https://github.com/sulmone/ai-research-gpl">sulmone/ai-research-gpl</a>. Each entry gives what the project assumes, what it shows, what is new and what is not, and what is not established.</p>
+  <p class="byline">Status as of the release. The README of each project is the source of truth.</p>
+</section>
+
+<nav class="toc" id="contents" aria-labelledby="contents-h">
+  <h2 id="contents-h">Contents</h2>
+  <div class="toc-group">
+    <h3>Discrete logarithms</h3>
+    <ul>
+      <li><a href="#every-curve">Discrete logarithms on every elliptic curve and cofactor</a> <span class="st st-reviewed">reviewed</span></li>
+      <li><a href="#barriers">Barriers to a better subexponential ECDLP exponent</a> <span class="st st-reviewed">reviewed</span></li>
+      <li><a href="#deterministic-dlp">Deterministic discrete logarithms in prime fields</a> <span class="st st-proved">conditional paper result</span></li>
+    </ul>
+  </div>
+  <div class="toc-group">
+    <h3>What a machine-checked GRH buys</h3>
+    <ul>
+      <li><a href="#rigorous-factoring">Complete factorization in expected bit cost <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;2.495]</span></a> <span class="st st-reviewed">AI-audited preprint</span></li>
+      <li><a href="#grh-consequences">Conditional reductions toward consequences of GRH, in Lean&nbsp;4</a> <span class="st st-reviewed">reviewed</span></li>
+      <li><a href="#bach-bridge">From grh-lean to a subgroup bound with constant 21/5, in Lean</a> <span class="st st-reviewed">reviewed</span></li>
+      <li><a href="#sharp-miller">A sharp Miller cutoff at exponent eight</a> <span class="st st-proved">checked on both Lean pins</span></li>
+    </ul>
+  </div>
+  <div class="toc-group">
+    <h3>Checking Lean proofs independently</h3>
+    <ul>
+      <li><a href="#tilttheory">One <code>have</code> that pushes lean4lean past a 32&nbsp;GiB cap</a> <span class="st st-reviewed">reviewed</span></li>
+      <li><a href="#replays">Independent Lean replays</a> <span class="st st-reviewed">checked by AI systems</span></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ ecdlp-every-curve ============ -->
+<article class="project" id="every-curve" aria-labelledby="every-curve-h">
+  <div class="rail">
+    <span class="st st-reviewed">reviewed</span>
+    <p class="rail-note">The committee converged after two pre-publication rounds (ready after minor fixes, applied), reviewed the version&nbsp;1.3 additions in a further round, and checked the correction round of 27&nbsp;November 2026.</p>
+    <p class="rail-note topic-note">Answers: how far the engine-based algorithms reach.</p>
+  </div>
+  <h2 id="every-curve-h">Discrete logarithms on every elliptic curve and cofactor</h2>
+  <p class="folder-line"><code>ecdlp-every-curve</code> in sulmone/ai-research. Paper: version&nbsp;1.3, 30 pages.</p>
+
+  <p>Given a counting engine, discrete logarithms on <em>every</em> elliptic curve over F<sub>p</sub> with <var>p</var>&nbsp;&gt;&nbsp;3, for every base point and every cofactor, take subexponential time. The main running-time results are conditional on unrefereed counting-engine statements; neither is unconditional. The finite group-theoretic results need no engine.</p>
+
+  <div class="rule" role="group" aria-label="Part I and its premise">
+    <ul class="premises" aria-label="Premise">
+      <li>OpenAI&#8217;s Theorem D.1, a parity form of it, or Anthropic&#8217;s engine (E) with its Theorem&nbsp;B <span class="st st-assumed">assumed; unrefereed</span></li>
+    </ul>
+    <div class="bar" aria-hidden="true"></div>
+    <span class="label">Part I, randomized</span>
+    <p class="conclusion">For every prime <var>p</var>&nbsp;&gt;&nbsp;3, every curve <var>E</var>/F<sub>p</sub>, every <var>P</var> and every <var>Q</var>&nbsp;&#8712;&nbsp;&#10216;<var>P</var>&#10217;, a Las Vegas algorithm finds log<sub><var>P</var></sub>&nbsp;<var>Q</var> in expected time <span class="m">2<sup>O(<var>b</var>/(log&#8239;<var>b</var>)<sup>1/4</sup>)</sup></span>, <var>b</var>&nbsp;=&nbsp;&#8968;log<sub>2</sub>&nbsp;<var>p</var>&#8969;.</p>
+    <p class="caveat">It needs only the parity of the tensor-network counts, and no factorization of |<var>E</var>(F<sub>p</sub>)|.</p>
+  </div>
+
+  <div class="rule" role="group" aria-label="Part II and its premises">
+    <ul class="premises" aria-label="Premises">
+      <li>OpenAI&#8217;s Appendix D <span class="st st-assumed">assumed; unrefereed</span></li>
+      <li>ePrint 2026/3020 <span class="st st-assumed">cited; unrefereed</span></li>
+    </ul>
+    <div class="bar" aria-hidden="true"></div>
+    <span class="label">Part II, deterministic</span>
+    <p class="conclusion">An &#8220;anchored&#8221; change to Stage&nbsp;II of ePrint 2026/3020 extends its deterministic <span class="m">2<sup>O(<var>b</var>/√log&#8239;log&#8239;<var>b</var>)</sup></span> algorithm from prime-order curves to every curve, every <var>P</var> and every <var>Q</var>, and adds the membership decision.</p>
+  </div>
+
+  <div class="rule" role="group" aria-label="A finite group fact with no engine">
+    <ul class="premises" aria-label="Premises">
+      <li>No engine needed <span class="st st-proved">also proved in Lean</span></li>
+    </ul>
+    <div class="bar" aria-hidden="true"></div>
+    <span class="label">Theorem 7.5</span>
+    <p class="conclusion">With the dense factor bases of Theorem&nbsp;7.5 (|<var>F</var><sub>1</sub>&nbsp;+&nbsp;&#8943;&nbsp;+&nbsp;<var>F</var><sub><var>m</var></sub>|&nbsp;&#8805;&nbsp;7|<var>G</var>|/8), the paper&#8217;s unmodified Stage&nbsp;II congruences are feasible exactly when &#10216;<var>P</var>&#10217; is a direct summand of <var>E</var>(F<sub>p</sub>).</p>
+    <p class="caveat">The anchor makes the congruences feasible in all cases. The original termination test is a separate matter: it can still require a change when the congruences are feasible.</p>
+  </div>
+
+  <p>The results are asymptotic, with enormous, inexplicit constants. They demonstrate no concrete speed-up at any specified key size. Selected finite steps are proved in Lean, and the finite checks are re-run scripts; every other step is a paper proof.</p>
+
+  <div class="ledger">
+    <div class="new">
+      <h3>What appears new (to the best of our search)</h3>
+      <ul>
+        <li>Part&nbsp;I on OpenAI&#8217;s D.1: every curve, every <var>P</var> of any order, every <var>Q</var>&nbsp;&#8712;&nbsp;&#10216;<var>P</var>&#10217;, with an unbounded cofactor and a possibly non-cyclic group, at Bochum&#8217;s rate, with no factorization of |<var>E</var>| and no subgroup-membership gadget.</li>
+        <li>Parity suffices: the reduction needs only the counts mod&nbsp;2. No faster parity engine is claimed.</li>
+        <li>One exact count per attempted target, with counts modulo 2<sup><var>k</var></sup>. This lowers the number of engine calls only.</li>
+        <li>Part&nbsp;II: a deterministic extension of ePrint 2026/3020 to every curve, with the membership decision. We found no other treatment of composite-order curves in the deterministic setting.</li>
+        <li>The direct-summand criterion above, for dense factor bases.</li>
+      </ul>
+    </div>
+    <div class="notnew">
+      <h3>What is not new</h3>
+      <ul>
+        <li>The exponents. Part&nbsp;I equals Bochum&#8217;s and Kaarelson&#8217;s rate; Part&nbsp;II equals ePrint 2026/3020&#8217;s.</li>
+        <li>On Anthropic&#8217;s engine, the randomized every-curve, every-cofactor result is already in Kaarelson v2. Kaarelson&#8217;s Theorem&nbsp;7 assumes (E) and his network proposition (N). Our route is a different proof, not a new result and not a gain in formal status. Kaarelson&#8217;s Theorem&nbsp;1 also covers every curve for each fixed <var>m</var>, in time <var>p</var><sup>2/<var>m</var>+o(1)</sup>.</li>
+        <li>The fixed-cofactor randomized statement on D.1 (Bochum&#8217;s sketch).</li>
+        <li>The standard techniques (Valiant&#8211;Vazirani isolation, search from parity, integer relations and Bézout, Pohlig&#8211;Hellman), and the GRH remarks, which apply known theorems.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="limits">
+    <h3>What is not established</h3>
+    <ul>
+      <li>No human referee has checked the paper-only arguments.</li>
+      <li>All running-time results are conditional on the unrefereed engine statements, and Part&nbsp;II also on ePrint 2026/3020, whose soundness it inherits.</li>
+      <li>The wire-level test of the gadget network covers only small curves (<var>p</var>&nbsp;&#8804;&nbsp;31, <var>m</var>&nbsp;&#8804;&nbsp;5) and uses a schoolbook multiplier in place of Bochum&#8217;s Theorem&nbsp;3 multiplier; Theorem&nbsp;3 and the size and degree bounds are proved on paper and untested here.</li>
+      <li>No gain in formal status for the (E) route.</li>
+      <li>No value is known for the size threshold <var>b</var><sub>0</sub>.</li>
+    </ul>
+  </div>
+
+  <details>
+    <summary>Show the chain of reductions (figure)</summary>
+    <figure>
+      <a class="plate narrow" href="assets/every-curve-reductions.svg"><img src="assets/every-curve-reductions.svg" width="911" height="2309" alt="Diagram of the chain of reductions. Premises, assumed and unrefereed: OpenAI D.1 exact counts, which imply parity counts, or Anthropic's engine E with Theorem B. One premise per case leads through hashed factor bases, isolation, a parsimonious network (Lemma 4.3, wire test: 132 small cases pass, with a schoolbook multiplier), odd-count descent, integer dependency and Bezout, to Theorem 3.1, Part I. Separately, ePrint 2026/3020 with OpenAI Appendix D leads to Theorem 7.1, Part II; the direct-summand theorem (no engine, in Lean, dense factor bases only) gives the feasibility of the unmodified congruences, and the termination test is separate." loading="lazy" decoding="async"></a>
+      <figcaption>The chain of reductions and its premises. Amber: Lemma&nbsp;4.3, tested at wire level only on small curves and with a schoolbook multiplier in place of Bochum&#8217;s. Green: the two running-time theorems, both conditional. <a href="assets/every-curve-reductions.svg">Open the full-size figure</a>.</figcaption>
+    </figure>
+  </details>
+
+  <ul class="links">
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/ecdlp-every-curve">README</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/ecdlp-every-curve/paper/paper.pdf">Paper (PDF)</a> <span class="pages">30 pages</span></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/ecdlp-every-curve/code">Code</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/ecdlp-every-curve/NOVELTY.md">Prior-art search</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/ecdlp-every-curve/CHECKS.md">Checks</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/ecdlp-every-curve/review">Review record</a></li>
+    <li class="top"><a href="#contents">Back to contents</a></li>
+  </ul>
+</article>
+
+<!-- ============ ecdlp-barriers ============ -->
+<article class="project" id="barriers" aria-labelledby="barriers-h">
+  <div class="rail">
+    <span class="st st-reviewed">reviewed</span>
+    <p class="rail-note">Three publication rounds. The version&nbsp;3.2 additions passed one further round. The committee checked the correction round of 27&nbsp;November 2026. The version&nbsp;3.3 additions had a separate pre-release round on 28&nbsp;November 2026; all three seats requested minor fixes. Paper proofs only; no Lean.</p>
+    <p class="rail-note topic-note">Answers: where the engine-based algorithms stop.</p>
+  </div>
+  <h2 id="barriers-h">Barriers to a better subexponential ECDLP exponent</h2>
+  <p class="folder-line"><code>ecdlp-barriers</code> in sulmone/ai-research. Paper: version&nbsp;3.3, 29 pages.</p>
+
+  <p>On the counting engines claimed by OpenAI and Anthropic in October 2026 (both unrefereed), index calculus solves ECDLP on prime-order curves over <var>b</var>-bit fields in expected time <span class="m">2<sup>O(<var>b</var>/(log&#8239;<var>b</var>)<sup>1/4</sup>)</sup></span>. There are three natural routes to a better exponent. For two of them the paper proves an obstruction inside a precisely stated model and lists the exits. The third route&#8217;s obstruction (parity) was largely found earlier by others; the paper reproduces it and adds a few extensions.</p>
+
+  <ul class="labels">
+    <li><span class="st st-proved">proved (paper)</span> <strong>Barrier&nbsp;1, mode weights.</strong> Against raising the engine rate of OpenAI&#8217;s Theorem D.1: inside a stated model, in a full packet, the weight prefix sums (through the rank) of any integral linear mode scheme are capped by a linear list. Exact computations at <var>a</var>&nbsp;=&nbsp;6,&nbsp;7. The single-block Smith profile is prior work.</li>
+    <li><span class="st st-assumed">mostly prior work</span> <strong>Parity.</strong> Against a cheaper mod-2 contraction. The lattice witness and the <var>L</var>&nbsp;=&nbsp;8 certificate are prior work. Packet length <var>L</var>&nbsp;=&nbsp;16 is computed here (version&nbsp;3.2). Version&nbsp;3.3 adds an additive bound at <var>L</var>&nbsp;=&nbsp;32, from a computed certificate. Growing packet length in general is open.</li>
+    <li><span class="st st-proved">computed</span> <strong>Proposed ceilings fail (version&nbsp;3.3).</strong> The proposed all-length endpoint and mixture ceilings fail. At <var>L</var>&nbsp;=&nbsp;4096 and 8192, repeating one fully pinned state exceeds the proposed per-packet ceiling at both endpoints. At <var>L</var>&nbsp;=&nbsp;32 the maximum endpoint pair sum over fully pinned states is 383, reached only by the two alternating states; their equal mixture attains the sharp ceiling of 191.5.</li>
+    <li><span class="st st-proved">proved (paper)</span> <strong>Barrier&nbsp;3, partial sums.</strong> Against decomposition networks with O(<var>b</var>) edges: for seed-uniform, seed-local, support-exact networks under a locality hypothesis (H-loc), and for R-oblivious chains. It applies to ePrint 2026/3020&#8217;s construction only under a local-attachment hypothesis. A general lower bound for the counting task is open.</li>
+  </ul>
+
+  <p>None of these is a lower bound for ECDLP. The results are lower bounds only inside the stated models. The engine algorithms they analyze have asymptotic running-time bounds, with enormous and inexplicit constants, and demonstrate no concrete speed-up at any specified key size. Their application to D.1 depends on the unrefereed construction as printed.</p>
+
+  <div class="ledger">
+    <div class="new">
+      <h3>What appears new</h3>
+      <ul>
+        <li>Barrier&nbsp;1: scheme-independent statements, over every integral linear mode scheme of D.1.</li>
+        <li>Barrier&nbsp;3 as stated: the seed-local and R-oblivious-chain bounds for elliptic-curve decomposition networks, the expander ceiling for open-edge inputs, and the corrected Proposition&nbsp;4.6.</li>
+        <li>Parity at the next length, <var>L</var>&nbsp;=&nbsp;16 (computed), and a few small additions.</li>
+        <li>Version&nbsp;3.3: the fully pinned endpoint contents that refute the proposed ceilings at <var>L</var>&nbsp;=&nbsp;4096 and 8192, and the sharp values at <var>L</var>&nbsp;=&nbsp;32.</li>
+        <li>Version&nbsp;3.3: zero-row membership at <var>L</var>&nbsp;=&nbsp;32. A basis of 2,017 columns from 4,096 sampled states spans all five tapered witnesses over &#8484;<sub>(2)</sub>.</li>
+      </ul>
+      <p>Confidence is high for the overlaps found and medium for &#8220;appears new&#8221;.</p>
+    </div>
+    <div class="notnew">
+      <h3>What is not new</h3>
+      <ul>
+        <li>The parity part is mostly prior work, in the notes of the public repository <code>1337isnot1337/integer-factoring</code>. The reviewer Astra found an <var>L</var>&nbsp;=&nbsp;8 certificate there that version&nbsp;1 missed.</li>
+        <li>Barrier&nbsp;1&#8217;s single-block Smith profile is prior work.</li>
+        <li>The flattening bound is standard; one meta-point also appears in Majdoddin and Tulsyan.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="limits">
+    <h3>What is not established</h3>
+    <ul>
+      <li>No human referee has checked the paper-only arguments. No proof here is machine-checked.</li>
+      <li>Every statement about D.1&#8217;s interior is conditional on OpenAI&#8217;s unrefereed Appendix&nbsp;D as printed.</li>
+      <li>The parity lift for growing packet length, and a general lower bound for the counting task, are open. At <var>L</var>&nbsp;=&nbsp;32 the full-family index is open.</li>
+      <li>For version&nbsp;3.3, GPT-6.2 Astra (through Codex) found the counterexamples and wrote the scan and the membership certificate. The Astra review seat used the same model.</li>
+    </ul>
+  </div>
+
+  <figure>
+    <a class="plate" href="assets/barriers-routes.svg"><img src="assets/barriers-routes.svg" width="1761" height="632" alt="Diagram. The paper examines three routes to a better randomized ECDLP exponent than 2 to the O of b over (log b) to the one quarter. Route 1, raise the engine rate above one half, meets Barrier 1, proved in a model, with exits such as cancellation pruning and nonlinear modes. Route 2, a cheaper parity-only engine, meets the parity obstruction, mostly prior work, with growing packet length open. Route 3, decomposition networks with O of b edges, meets Barrier 3, proved in two local models, with exits such as global factor bases and non-chain layouts." loading="lazy" decoding="async"></a>
+    <figcaption>Figure&nbsp;1 of the paper: the three routes, the result recorded for each, and the exits each model leaves open. <a href="assets/barriers-routes.svg">Open the full-size figure</a>.</figcaption>
+  </figure>
+
+  <ul class="links">
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/ecdlp-barriers">README</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/ecdlp-barriers/paper/paper.pdf">Paper (PDF)</a> <span class="pages">29 pages</span></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/ecdlp-barriers/code">Code</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/ecdlp-barriers/NOVELTY.md">Prior-art search</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/ecdlp-barriers/CHECKS.md">Checks</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/ecdlp-barriers/review">Review record</a></li>
+    <li class="top"><a href="#contents">Back to contents</a></li>
+  </ul>
+</article>
+
+<!-- ============ deterministic-discrete-log ============ -->
+<!-- Sourced from ai-research/deterministic-discrete-log (README, AUTHORS, CHECKS); SOURCES.md, DL rows. -->
+<article class="project" id="deterministic-dlp" aria-labelledby="deterministic-dlp-h">
+  <div class="rail">
+    <span class="st st-proved">conditional paper result</span>
+    <p class="rail-note">One AI audit and a three-seat AI committee accepted the conditional argument. No human peer review and no end-to-end Lean proof. The Lean part is work in progress.</p>
+    <p class="rail-note topic-note">Answers: how far the engine-based algorithms reach.</p>
+  </div>
+  <h2 id="deterministic-dlp-h">Deterministic discrete logarithms in prime fields</h2>
+  <p class="folder-line"><code>deterministic-discrete-log</code> in sulmone/ai-research. Papers: &#8220;Pairwise encoding of contraction modes and a conditional one-sixth time bound for prime-field discrete logarithms&#8221; (5 pages) and the earlier &#8220;Short integer factors and coefficient digits in deterministic prime-field discrete logarithms&#8221; (revision&nbsp;3, 6 pages), with notes and Lean code.</p>
+
+  <p>The package has three parts: a deterministic algorithm for discrete logarithms modulo a prime; Lean work toward removing the counting premise that ePrint 2026/3020 assumes; and restricted results and barriers.</p>
+
+  <h3 class="part">1. The prime-field algorithm</h3>
+  <div class="rule" role="group" aria-label="The one-sixth prime-field algorithm and its premises">
+    <ul class="premises" aria-label="Premises">
+      <li>The explicit terminal-preserving Cauchy&#8211;Hermite construction of OpenAI and Long, for a growing number of groups <span class="st st-assumed">assumed</span></li>
+      <li>The arithmetic and scalar contraction bounds of Liu, Zhang and Ren <span class="st st-assumed">assumed</span></li>
+      <li>Dirichlet GRH, or a machine-checked seven-eighths zero-free strip, for factor coverage <span class="st st-assumed">assumed</span></li>
+    </ul>
+    <div class="bar" aria-hidden="true"></div>
+    <span class="label">one-sixth paper</span>
+    <p class="conclusion">For any prime <var>p</var>, with <var>b</var>&nbsp;=&nbsp;&#8968;log<sub>2</sub>&nbsp;<var>p</var>&#8969;, and any units <var>g</var>, <var>t</var> modulo <var>p</var>, the algorithm decides whether <var>t</var>&nbsp;&#8712;&nbsp;&#10216;<var>g</var>&#10217; and, if so, returns the least <var>x</var>&nbsp;&#8805;&nbsp;0 with <var>g</var><sup><var>x</var></sup>&nbsp;=&nbsp;<var>t</var> (mod&nbsp;<var>p</var>). It uses <span class="m">2<sup>O(<var>b</var>/(log&#8239;<var>b</var>)<sup>1/6</sup>)</sup></span> deterministic bit operations and polynomial working space, including all preparation for that input.</p>
+    <p class="caveat">Conditional paper result for one prime-field input. One AI audit and a three-seat AI committee accepted the conditional argument. It has no human peer review or end-to-end Lean proof.</p>
+  </div>
+  <p>Two child groups share a binary code for each pair&#8217;s contraction modes. After the code wires are inserted, the remaining graph has &#920;(<var>b</var>) edges and small maximum degree, and Lemma&nbsp;5.2 of Liu, Zhang and Ren applied to this graph gives the one-sixth exponent. The paper counts every vertex evaluation, the factor-base construction and both primitive-root logarithms.</p>
+  <div class="limits">
+    <h3>What these bounds mean</h3>
+    <p>The exponents are asymptotic upper bounds with unspecified constants. Ignoring the constants, the new exponent falls below the one of ePrint 2026/3020 only for inputs of about 4&#215;10<sup>295</sup> bits or more. The bound establishes no practical speed-up at any specified key size. The result applies only to multiplicative groups of prime fields; the elliptic-curve discrete-logarithm bound is unchanged.</p>
+  </div>
+
+  <h4 class="earlier">The earlier one-eighth results</h4>
+  <p>Revision&nbsp;3 gave the earlier bound of <span class="m">2<sup>O(<var>b</var>/(log&#8239;<var>b</var>)<sup>1/8</sup>)</sup></span> deterministic time. It represents each target by short positive integers, multiplies them in a tree and reduces the product modulo <var>p</var> at the end. All three AI committee seats accepted its GRH route under the stated construction. Two accepted an alternative argument from a fixed zero-free strip; the third asked for source-level verification of its analytic input. The authors report a separate Lean replay of integer-factor coverage at an explicit cutoff; its five modules are planned for the GPL repository. This coverage route removes the analytic premise from that step.</p>
+  <p><span class="st st-proved">conditional paper result</span> <span class="st st-reviewed">reviewed by one AI audit</span> A refinement of revision&nbsp;3 runs in <span class="m">2<sup>O(<var>b</var>/(log&#8239;<var>b</var>)<sup>1/8</sup>)</sup></span> deterministic bit operations and polynomial working space. Its short-product cover is kernel-checked and needs no extra GRH assumption; the full time and space bound is a paper argument.</p>
+
+  <h3 class="part">2. Toward removing the counting premise <span class="st st-soon">work in progress</span></h3>
+  <p>The published theorem of Liu, Zhang and Ren takes two assumptions. <code>Closed</code> asks for one resource-bounded machine that contracts each admissible closed network. <code>OneStep</code> asks for an indexed decomposition with a bounded evaluator for child entries. A conditional Lean replay recovers their earlier <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;log&#8239;<var>b</var>)</sup></span> time. <strong>The general <code>Closed</code> and <code>OneStep</code> proofs remain open in this formalization.</strong></p>
+  <p>The Lean milestones so far: the local kernel is identified with Cslib Frontier&#8217;s kernel; inverse maps between branch numbers and modes, with bit-size bounds; verified guarded weights; two infinite families that meet the closed-machine specification; and five consequences that need only <code>Closed</code> (degree-sensitive and low-degree contraction, deterministic integer factoring, deterministic primitive-root construction, and both branches of Stage&nbsp;I). A uniform construction of the child evaluator still needs a resource proof.</p>
+
+  <h3 class="part">3. Restricted results and barriers</h3>
+  <ul>
+    <li><strong>Cuts from runs.</strong> Under the counting premise, sparse changes in address order yield a cut; some reached states fail the affordability tests.</li>
+    <li><strong>Stage&nbsp;II interface.</strong> A small target projection or a cheap prime-order direction suffices under the stated finder and counting assumptions; the finder&#8217;s existence is open.</li>
+    <li><strong>Barriers and moments.</strong> Block order can change the target projection while preserving the histogram; some exact lookup tables need high degree in the stated model.</li>
+    <li><strong>Ordered-slot isolation.</strong> At <var>p</var>&nbsp;=&nbsp;101 the tested cyclic-mass weighting gave a unique minimum in 0 of 8,000 cases (the native Hamming weight gave 440); a general rule for a cheap nonzero evaluation is open.</li>
+  </ul>
+
+  <div class="limits">
+    <h3>What is not established</h3>
+    <ul>
+      <li>No human referee has reviewed the package. The improved prime-field time bound is a paper argument, with no end-to-end Lean proof.</li>
+      <li>The result is conditional on the explicit construction, the contraction bounds of Liu, Zhang and Ren, and Dirichlet GRH (or a machine-checked seven-eighths zero-free strip). The general <code>Closed</code> and <code>OneStep</code> proofs remain open.</li>
+      <li>The stronger time target <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> is open. A uniform product verifier with <var>O</var>(<var>b</var>) bit edges would suffice under the stated assumptions; the project leaves its construction open.</li>
+    </ul>
+  </div>
+
+  <p class="credits">Paper authors (both editions): Diana Sulmone and Astra (GPT-6.2 Astra). Diana Sulmone directed two separately configured AI agent systems; the reviewer system also developed the polynomial-space refinement and the one-sixth pairwise encoding. System coordination: Jarvis, Diana Sulmone&#8217;s self-hosted home AI system. AI coordination: Claude Opus 5.5. Gemini 4 Carbon proposed the product tree in a design round and later reviewed the construction. Liu, Zhang and Ren supplied the original reduction; Christopher D. Long the variable-group construction; Formalpedia contributors the conditional theorem; Samuel Schlesinger the Cslib Frontier results adapted in Lean.</p>
+
+  <ul class="links">
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log">README</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/one-sixth.pdf">One-sixth paper (PDF)</a> <span class="pages">5 pages</span></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/one-sixth.tex">One-sixth source</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/paper.pdf">Revision&nbsp;3 (PDF)</a> <span class="pages">6 pages</span></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log/code/counting">Lean code</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log/notes">Notes</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/NOVELTY.md">Prior-art search</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/CHECKS.md">Checks</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/review/prime-field.md">Audit</a></li>
+    <li class="top"><a href="#contents">Back to contents</a></li>
+  </ul>
+</article>
+
+<!-- ============ rigorous-factoring ============ -->
+<!-- Sourced from the staged project folder rigorous-factoring (README, NOVELTY, CHECKS, AUTHORS, review/AUDIT, paper); SOURCES.md, RF rows. -->
+<article class="project" id="rigorous-factoring" aria-labelledby="rigorous-factoring-h">
+  <div class="rail">
+    <span class="st st-reviewed">AI-audited preprint</span>
+    <p class="rail-note">Preprint of 28&nbsp;November 2026. Audited by a second, separately configured AI agent system. No human peer review.</p>
+    <p class="rail-note topic-note">Answers: what a machine-checked GRH buys.</p>
+  </div>
+  <h2 id="rigorous-factoring-h">Conditional upper bound for complete factorization: expected bit cost at most <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;2.495]</span></h2>
+  <p class="folder-line"><code>rigorous-factoring</code> in sulmone/ai-research. Paper: &#8220;Staged private shapes in fixed-input randomized integer factorization&#8221;, 16 pages, and a 17-page supplement.</p>
+
+  <p>For each fixed integer <var>N</var>&nbsp;&#8805;&nbsp;2, this project gives randomized algorithms for the complete prime factorization, including multiplicities, that terminate on every random tape. Under the assumptions of Theorem&nbsp;1, the two-width, 512-band variant in the supplement has expected bit cost at most <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;2.495]</span> as <var>N</var> grows (exact fixed-slack upper-bound coefficient 1972088177/790447500&nbsp;&#8776;&nbsp;2.49490; conditional, AI-audited, not peer reviewed). This is not the 128-band algorithm described next. The main paper&#8217;s Theorem&nbsp;1, with one top search width and 128 bands, gives <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;2.510]</span>; it has had more review rounds than the supplement. The expectation is over the algorithm&#8217;s own random choices. The count includes failed attempts, factor extraction and recursive splitting.</p>
+  <p>The starting point is KeyBreak&#8217;s multilevel descent. The algorithm screens two coordinates through 128 bands of prime sizes before it pays for a descent. The proof must show two things: that enough usable pairs survive in one sampled number field, and that few attempts reach the expensive stages.</p>
+
+  <div class="rule" role="group" aria-label="The main theorem of rigorous-factoring and its premises">
+    <ul class="premises" aria-label="Premises">
+      <li>RH and Dirichlet GRH, from grh-lean at commit <code>72fead1</code> <span class="st st-proved">kernel-checked; not peer-reviewed</span></li>
+      <li>KeyBreak&#8217;s estimates, as corrected in &#167;1 <span class="st st-cited">cited</span></li>
+      <li>The wider-band argument of &#167;2 and Appendix&nbsp;A <span class="st st-proved">paper proof</span></li>
+    </ul>
+    <div class="bar" aria-hidden="true"></div>
+    <span class="label">two-width supplement</span>
+    <p class="conclusion">Under the assumptions of Theorem&nbsp;1, the supplement&#8217;s two-width algorithm completely factors each fixed input <var>N</var>&nbsp;&#8805;&nbsp;2 with expected bit cost at most <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;2.495]</span> as <var>N</var> grows (exact fixed-slack coefficient 1972088177/790447500&nbsp;&#8776;&nbsp;2.49490). Theorem&nbsp;1 of the main paper gives <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;2.510]</span>.</p>
+    <p class="caveat">The Lean proof establishes RH and Dirichlet GRH for all positive conductors, assuming grh-lean&#8217;s Lean statements are the standard ones; that proof is kernel-checked but not peer-reviewed. The other steps, and both bounds, are paper arguments. They had a separate AI audit, not human review.</p>
+  </div>
+
+  <p>The supplement uses the same assumptions as Theorem&nbsp;1. An independent AI audit (of the first version) and all three seats of an AI committee (after one revision) accepted its conditional result; Theorem&nbsp;1 has had more review rounds. Neither has been peer reviewed.</p>
+
+  <div class="tablewrap">
+    <table class="compare" role="table">
+      <caption>How the bounds compare. <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;<var>c</var>]</span> is exp((<var>c</var>&nbsp;+&nbsp;o(1))(log&nbsp;<var>N</var>)<sup>1/3</sup>(log&nbsp;log&nbsp;<var>N</var>)<sup>2/3</sup>). These are asymptotic coefficients. The practical crossover for this algorithm is unknown.</caption>
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Method</th><th role="columnheader" scope="col" class="num">Coefficient <var>c</var></th><th role="columnheader" scope="col">What the number measures</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">General number field sieve</th><td role="cell" class="num">1.923</td><td role="cell">Heuristic running-time estimate for general factoring (<a href="https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1993e/art.pdf">Buhler, Lenstra and Pomerance</a>).</td></tr>
+        <tr class="this" role="row"><th role="rowheader" scope="row">Two-width supplement (headline)</th><td role="cell" class="num">2.495</td><td role="cell">Fixed-input expected bit bound with all three slacks equal to 10<sup>&#8722;4</sup>, under the same assumptions. Exact coefficient 1972088177/790447500&nbsp;&#8776;&nbsp;2.49490.</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Main paper, Theorem&nbsp;1</th><td role="cell" class="num">2.510</td><td role="cell">Fixed-input expected bit bound at fixed positive slacks, from the premises above. More review rounds than the supplement.</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">KeyBreak, Theorem&nbsp;1.2</th><td role="cell" class="num">2.97</td><td role="cell">Fixed-input expected bound under Dirichlet GRH, including zeta. The largest row before rounding is about 2.966446 (<a href="https://crypto.sjtu.edu.cn/factoring.pdf">KeyBreak, Theorem&nbsp;H.9</a>).</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">José Brox</th><td role="cell" class="num">14.1</td><td role="cell">Unconditional fixed-input expected bit bound. A separate AI audit found the argument complete. It has not been peer reviewed (<a href="https://github.com/JoseBrox/Factoring_after_Google/commit/c5ab29908929f466bd2ea88d0ce562ac1dd2f4a8">dated argument</a>).</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Cogentic</th><td role="cell" class="num">105</td><td role="cell">Claimed unconditional expected bound for complete factorization (<a href="https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/integer_factorization/paper.pdf">randomized factoring manuscript</a>).</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">KeyBreak, Theorem&nbsp;1.1</th><td role="cell" class="num">10<sup>13</sup></td><td role="cell">A separate unconditional bound for complete factorization, in the same manuscript.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ledger">
+    <div class="new">
+      <h3>What the paper adds</h3>
+      <ul>
+        <li>A 128-band screening schedule for KeyBreak&#8217;s two private coordinates. Under the assumptions of Theorem&nbsp;1, the paper derives an expected bit bound for complete factorization of each fixed input.</li>
+        <li>A reciprocal divisor cover that bounds the cost of the partial screens, also for inputs with many distinct prime factors.</li>
+        <li>A solution of the associated optimization problem over arbitrary finite band schedules.</li>
+        <li>The supplement: 512 bands and two public top widths, which share the same internal good states in one sampled field.</li>
+      </ul>
+    </div>
+    <div class="notnew">
+      <h3>What is not new</h3>
+      <ul>
+        <li>The source algorithm. KeyBreak provides the multilevel descent, the analytic estimates (used here with corrections) and the steps from a relation to complete factorization. The KeyBreak Cryptanalysis Agent developed it.</li>
+        <li>Staged early abort. Pomerance (1982) gave a rigorous multistage early abort in Dixon&#8217;s algorithm. Kleinjung (2006) ordered tests on two cofactors. Bernstein and Lange (2014) analyzed progressive tests in batch NFS.</li>
+        <li>Optimizing finite multistage schedules. Dvijotham and coauthors did this for a different problem, modular roots.</li>
+        <li>Historical priority for this combination remains open.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="checked">
+    <h3>How it was checked</h3>
+    <p>Diana Sulmone directed two separately configured AI agent systems. The second system audited the argument. Two reviewers requested more support for the wider prime bands, and the following source audit supplied the derivations in Appendix&nbsp;A. For the supplement, Astra and Carbon accepted the first proof and Fable asked for fuller derivations; on the revision, all three accepted its three lemmas.</p>
+    <p>One script re-runs nine Python programs (schedule arithmetic, exact enclosures of the coefficients, and finite examples) and a Lean theorem for a finite counting step, which the kernel replay accepts with only <code>propext</code> and <code>Quot.sound</code>. It then rebuilds both PDFs. On 28&nbsp;November 2026 all ten logs matched byte for byte.</p>
+  </div>
+
+  <div class="limits">
+    <h3>What is not established</h3>
+    <ul>
+      <li>No human peer review, of the paper or the supplement. The analytic estimates and the deduction of the running time had AI review only.</li>
+      <li>The supply estimates, the factor-extraction argument and the end-to-end running time are paper proofs. Only a finite counting step is checked in Lean.</li>
+      <li>The first input size where the asymptotic estimates apply, and the practical running time, are unknown.</li>
+      <li>The first agent system&#8217;s model and the audit system&#8217;s workers are both GPT-6.2 Astra, and the committee has a GPT-6.2 Astra seat.</li>
+    </ul>
+  </div>
+
+  <p class="credits">Authors: Diana Sulmone; Astra (GPT-6.2 Astra), first among the AI authors. Astra&#8217;s credit on this paper is separate from KeyBreak&#8217;s authorship. System coordination: Jarvis, Diana Sulmone&#8217;s self-hosted home AI system. AI coordination: Claude Opus 5.5. The pinned Lean project credits Levent Alpöge and Claude for the original proof, and the Anthropic team and Claude for the shorter proof.</p>
+
+  <ul class="links">
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/rigorous-factoring">README</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/rigorous-factoring/paper/paper.pdf">Paper (PDF)</a> <span class="pages">16 pages</span></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/rigorous-factoring/paper/supplement-two-widths.pdf">Supplement (PDF)</a> <span class="pages">17 pages</span></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/rigorous-factoring/paper/paper.tex">Paper source</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/rigorous-factoring/code">Code</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/rigorous-factoring/NOVELTY.md">Prior-art search</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/rigorous-factoring/CHECKS.md">Checks</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/rigorous-factoring/review/AUDIT.md">Audit</a></li>
+    <li><a href="https://crypto.sjtu.edu.cn/factoring.pdf">KeyBreak manuscript</a></li>
+    <li><a href="https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207">grh-lean at <code>72fead1</code></a></li>
+    <li class="top"><a href="#contents">Back to contents</a></li>
+  </ul>
+</article>
+
+<!-- ============ grh-lean-consequences ============ -->
+<article class="project" id="grh-consequences" aria-labelledby="grh-consequences-h">
+  <div class="rail">
+    <span class="st st-reviewed">reviewed</span>
+    <p class="rail-note">The committee converged at publication round&nbsp;3. The short report was reviewed in one further round (all three reviewers: ready after minor fixes; fixes applied). The committee then checked the correction round of 27&nbsp;November 2026.</p>
+    <p class="rail-note topic-note">Answers: what a machine-checked GRH buys.</p>
+  </div>
+  <h2 id="grh-consequences-h">Conditional reductions toward consequences of GRH, in Lean&nbsp;4</h2>
+  <p class="folder-line"><code>grh-lean-consequences</code> in sulmone/ai-research. Technical report: 8 pages.</p>
+
+  <p>Lean&nbsp;4 proofs of conditional reductions toward classical consequences of GRH for Dirichlet L-functions (deterministic primitive roots mod <var>p</var>, small Miller witnesses), connected to grh-lean and to Rudich&#8211;Rousseau&#8217;s Lean factoring machine; and Lean proofs of standalone algebraic and combinatorial steps of ePrint 2026/3020.</p>
+
+  <div class="rule" role="group" aria-label="The main GRH results and their premises">
+    <ul class="premises" aria-label="Premises">
+      <li>GRH, from grh-lean <span class="st st-proved">kernel-checked; not peer-reviewed</span></li>
+      <li>&#8220;GRH &#8658; X&#8221;, X an explicit character-sum or subgroup bound <span class="st st-open">open here</span></li>
+    </ul>
+    <div class="bar" aria-hidden="true"></div>
+    <span class="label">GrhBridge.*</span>
+    <p class="conclusion">An executable construction returns a primitive root mod <var>p</var>, and every odd composite <var>n</var> has a small Miller witness, each under its hypothesis X.</p>
+    <p class="caveat">The import of grh-lean only turns &#8220;GRH &#8658; X&#8221; into &#8220;X&#8221;. So the bridged theorems are consequences of the bound X, which this package assumes, and GRH does no other logical work here yet.</p>
+  </div>
+
+  <p>Prior Lean work proves the substantive estimates behind two of the hypotheses: the unit form of Bach&#8217;s subgroup bound (ankeny-grh, lls-grh), and the strong smoothed estimate for primitive characters at integer cutoffs (ankeny-grh and erdos-985, in the same senamakel collection). This package still takes the hypotheses explicitly. The separate GPL-3.0 bridge <a href="#bach-bridge"><code>grh-lean-bach-bridge</code></a> discharges them with GRH from grh-lean, outside this package. For Miller witnesses from the weaker seven-eighths zero-free strip, see <a href="#sharp-miller"><code>sharp-miller-cutoff</code></a>.</p>
+
+  <div class="ledger">
+    <div class="new">
+      <h3>What appears new (as a formalization only)</h3>
+      <ul>
+        <li>An executable complete-factorization variant of the classical primitive-root construction, proved correct in Lean.</li>
+        <li>Oracle-call accounting instantiated with Rudich&#8211;Rousseau&#8217;s Lean time bound. It is not a run of the algorithm on a Turing machine.</li>
+        <li>Public Lean statements and proofs of standalone steps of ePrint 2026/3020, each under named hypotheses.</li>
+      </ul>
+    </div>
+    <div class="notnew">
+      <h3>What is not new</h3>
+      <ul>
+        <li>The Miller section is not new and is weaker than parallel Lean work.</li>
+        <li>We claim no new theorem of mathematics.</li>
+        <li>The paper&#8217;s authors report that their theorems were verified in Lean on another platform; we cannot say which steps overlap.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="limits">
+    <h3>What is not established</h3>
+    <ul>
+      <li>No theorem here is yet a consequence of GRH alone.</li>
+      <li>The ePrint 2026/3020 steps do not formalize the paper&#8217;s algorithm or main theorem, and do not show that the paper is correct.</li>
+      <li>No human referee has checked these statements. No independent (external) kernel was run on the core library or the bridge modules.</li>
+    </ul>
+  </div>
+
+  <details>
+    <summary>Show the dependency chain (figure)</summary>
+    <figure>
+      <a class="plate" href="assets/grh-consequences-chain.svg"><img src="assets/grh-consequences-chain.svg" width="1363" height="1319" alt="Diagram of the dependency chain. GRH for Dirichlet L-functions, proved in grh-lean, connects through an edge marked open in this package to the open analytic hypothesis GRH implies X, with three forms of X. The separate, published GPL-3.0 bridge grh-lean-bach-bridge, grey and dashed, in ai-research-gpl and outside this package, supplies the subgroup form at C = 21/5 (and keeps its C = 1100 theorems) and the strong smoothed form through DirichletSmoothing. Each form of X gives a proved nonresidue witness bound, which with the proved group theorem and Rudich-Rousseau's Theorem 1 gives the primitive-root theorems. Two forms of X give the Miller witness theorems, marked not new; the subgroup Miller theorem requires C = 2." loading="lazy" decoding="async"></a>
+      <!-- Copy of the package's paper/figures/chain.svg (release 1.0). Re-copy when that figure changes. -->
+      <figcaption>The dependency chain. Green: proved (here or upstream). Red, dashed edge: the open link &#8220;GRH &#8658; X&#8221; in this package. Grey, dashed: the separate, published GPL-3.0 bridge, outside this package. It supplies the subgroup bound at constant 21/5 and the strong smoothed bound (below). <a href="assets/grh-consequences-chain.svg">Open the full-size figure</a>.</figcaption>
+    </figure>
+  </details>
+
+  <ul class="links">
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/grh-lean-consequences">README</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/grh-lean-consequences/paper/paper.pdf">Report (PDF)</a> <span class="pages">8 pages</span></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/grh-lean-consequences/code">Code</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/grh-lean-consequences/NOVELTY.md">Prior-art search</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/grh-lean-consequences/CHECKS.md">Checks</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/grh-lean-consequences/review">Review record</a></li>
+    <li class="top"><a href="#contents">Back to contents</a></li>
+  </ul>
+</article>
+
+<!-- ============ grh-lean-bach-bridge ============ -->
+<!-- Sourced from ai-research-gpl/grh-lean-bach-bridge/README.md, CHECKS.md and AUTHORS.md (SOURCES.md, GB rows). -->
+<article class="project" id="bach-bridge" aria-labelledby="bach-bridge-h">
+  <div class="rail">
+    <span class="st st-reviewed">reviewed</span>
+    <p class="rail-note">The AI committee reviewed round&nbsp;1 (the constant-1100 version) and round&nbsp;2 (this version); in round&nbsp;2.2 all three answered &#8220;ready after revisions&#8221;. The release gate rehearsal passed. No human referee. Separate from the main repository.</p>
+    <p class="rail-note topic-note">Answers: what a machine-checked GRH buys.</p>
+  </div>
+  <h2 id="bach-bridge-h">From grh-lean to a subgroup bound with constant 21/5, in Lean</h2>
+  <p class="folder-line"><code>grh-lean-bach-bridge</code> in sulmone/ai-research-gpl. GPL-3.0, because it builds on GPL-3.0 sources.</p>
+
+  <p>A Lean&nbsp;4 bridge for <code>grh-lean-consequences</code>. With GRH from grh-lean, it proves the subgroup bound with constant 21/5 for every positive modulus, its Miller-witness consequence and a Miller-type test proved correct, and the all-character smoothed estimate, using only the standard axioms. Those discharge the subgroup and smoothed hypotheses of <code>grh-lean-consequences</code>. Its other stated hypotheses, Bach&#8217;s 1997 Lemma&nbsp;2.1 and the two logarithmic-derivative steps of the skeleton route, stay open in its theorem-by-theorem table, and its own subgroup Miller declaration still takes C&nbsp;=&nbsp;2. The bridge&#8217;s own headline theorems have no remaining analytic hypothesis, and all its results use only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The headline constant is 21/5, the constant of senamakel&#8217;s ankeny-grh.</p>
+
+  <div class="rule" role="group" aria-label="The bridge theorems and their premises">
+    <ul class="premises" aria-label="Premises">
+      <li>GRH, from grh-lean <span class="st st-proved">kernel-checked; not peer-reviewed</span></li>
+      <li>ankeny-grh&#8217;s analytic branch, for moduli <var>q</var>&nbsp;&#8805;&nbsp;2<sup>17</sup> <span class="st st-cited">upstream, GPL-3.0</span></li>
+      <li>Certificates for <var>q</var>&nbsp;&lt;&nbsp;2<sup>17</sup> <span class="st st-proved">checked by the kernel</span></li>
+    </ul>
+    <div class="bar" aria-hidden="true"></div>
+    <span class="label">GrhBachBridge</span>
+    <p class="conclusion">The subgroup bound with constant 21/5 (unit form) for every positive modulus <var>q</var>; Miller witnesses 0&nbsp;&lt;&nbsp;<var>a</var>&nbsp;&lt;&nbsp;<var>n</var>, <var>a</var>&nbsp;&#8804;&nbsp;(21/5)(log&nbsp;<var>n</var>)<sup>2</sup>, for every odd composite <var>n</var>; an executable Miller-type test, proved correct for every odd <var>n</var>&nbsp;&gt;&nbsp;1; and the primitive-root theorem of <code>grh-lean-consequences</code>.</p>
+    <p class="caveat">For <var>q</var>&nbsp;&lt;&nbsp;2<sup>17</sup>, ankeny-grh uses eight <code>native_decide</code> calls, which trust compiled code. The bridge replaces them by certificates: an untrusted generator writes the data, a checker evaluated by the Lean kernel accepts it, and a proof shows what acceptance means.</p>
+  </div>
+
+  <div class="ledger">
+    <div class="new">
+      <h3>What appears new</h3>
+      <ul>
+        <li>The unit-form subgroup bound with constant 21/5 for every positive modulus, with the standard axioms only. The new part is the composite moduli; for prime moduli, constant 2 is already known with the standard axioms.</li>
+        <li><code>grh-lean-consequences</code>&#8217; smoothed route with no remaining analytic hypothesis, through the vendored DirichletSmoothing library.</li>
+        <li>The analytic part of ankeny-grh, backported to Lean v4.35.0, so that it runs with grh-lean and Rudich&#8211;Rousseau in one environment.</li>
+      </ul>
+    </div>
+    <div class="notnew">
+      <h3>What is not new</h3>
+      <ul>
+        <li>No mathematics. The constant 21/5 and its proof for <var>q</var>&nbsp;&#8805;&nbsp;2<sup>17</sup> are senamakel&#8217;s. Checking a computation by certificates in the kernel is a known technique.</li>
+        <li>The Miller results are not the best in Lean: amrehan/grh-miller already proves Bach&#8217;s constant 2 for Miller witnesses and a Miller test proved correct, with the standard axioms. The 21/5 corollaries are weaker.</li>
+        <li>The earlier constant-1100 theorems, which the bridge keeps, are trivial consequences of upstream results.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="checked">
+    <h3>How it was checked</h3>
+    <p>A scripted release gate rebuilds everything from source, grh-lean included. It checks the axioms of every theorem, replays the bridge&#8217;s modules in Lean&#8217;s kernel (270 of 270 accepted), re-checks the certificate data with a second kernel, lean4lean, and runs negative tests, including a tampered certificate. A second machine rebuilt the bridge and stock-checked all 270 bridge modules; all 120 axiom records match the first machine (<a href="#replays">independent-replays</a>).</p>
+  </div>
+
+  <div class="limits">
+    <h3>What is not established</h3>
+    <ul>
+      <li>No human referee has reviewed it.</li>
+      <li>Improving 21/5 for this all-moduli subgroup bound using only the standard axioms remains open. lls-grh&#8217;s constant 2 rests on fifteen <code>native_decide</code> chunks.</li>
+      <li>The public pin of <code>grh-lean-consequences</code> is set at release, when the release gate rebuilds everything from the published sources.</li>
+    </ul>
+  </div>
+
+  <details>
+    <summary>Show what the bridge builds on (figure)</summary>
+    <figure>
+      <a class="plate narrow" href="assets/bach-bridge-trust-chain.svg"><img src="assets/bach-bridge-trust-chain.svg" width="511" height="1012" alt="Diagram, top to bottom. First, grh-lean: GRH for Dirichlet L-functions, proved in Lean (lsernau/grh-lean); an arrow marked GRH leads from it straight to the bridge. Below it, selected libraries that the bridge uses: ankeny-grh's analytic branch and miller-grh (both in senamakel/conjectures-lean), DirichletSmoothing (by an independent reviewer, Apache-2.0, vendored in sulmone/ai-research-gpl), and grh-lean-consequences (in sulmone/ai-research); an arrow marked combined in Lean leads from them to grh-lean-bach-bridge, the bridge theorems (sulmone/ai-research-gpl)." loading="lazy" decoding="async"></a>
+      <figcaption>Selected inputs to the bridge, as its README names them. Not shown: Rudich&#8211;Rousseau&#8217;s factoring bound, and the certificates for small moduli. The pinned grh-lean project credits Levent Alpöge and Claude for the original proof, and the Anthropic team and Claude for the shorter proof. Drawn for this site from the repository and package names. <a href="assets/bach-bridge-trust-chain.svg">Open the full-size figure</a>, where each box links to its repository. Source: <a href="assets/bach-bridge-trust-chain.d2">bach-bridge-trust-chain.d2</a>.</figcaption>
+    </figure>
+  </details>
+
+  <ul class="links">
+    <li><a href="https://github.com/sulmone/ai-research-gpl/tree/main/grh-lean-bach-bridge">README</a></li>
+    <li><a href="https://github.com/sulmone/ai-research-gpl/tree/main/grh-lean-bach-bridge/code">Code</a></li>
+    <li><a href="https://github.com/sulmone/ai-research-gpl/blob/main/grh-lean-bach-bridge/CHECKS.md">Checks</a></li>
+    <li><a href="https://github.com/lsernau/grh-lean">grh-lean</a></li>
+    <li><a href="https://github.com/senamakel/conjectures-lean">senamakel/conjectures-lean</a></li>
+    <li class="top"><a href="#contents">Back to contents</a></li>
+  </ul>
+</article>
+
+<!-- ============ sharp-miller-cutoff ============ -->
+<!-- Sourced from ai-research-gpl/sharp-miller-cutoff (README, CHECKS, AUTHORS); SOURCES.md, SM rows. -->
+<article class="project" id="sharp-miller" aria-labelledby="sharp-miller-h">
+  <div class="rail">
+    <span class="st st-proved">checked on both Lean pins</span>
+    <p class="rail-note">Reviewed by the AI committee (proof and presentation). No human referee. Separate from the main repository.</p>
+    <p class="rail-note topic-note">Answers: what a machine-checked zero-free strip buys, short of full GRH.</p>
+  </div>
+  <h2 id="sharp-miller-h">A sharp Miller cutoff at exponent eight</h2>
+  <p class="folder-line"><code>sharp-miller-cutoff</code> in sulmone/ai-research-gpl. GPL-3.0.</p>
+
+  <p>Miller&#8217;s primality test becomes deterministic once every odd composite is known to have a small witness. This project proves such a bound from much less than GRH: it needs only that Dirichlet L-functions have no zeros with real part above 7/8 (the seven-eighths strip).</p>
+
+  <div class="rule" role="group" aria-label="The sharp Miller cutoff and its premises">
+    <ul class="premises" aria-label="Premises">
+      <li>The seven-eighths strip, for every Dirichlet character <span class="st st-assumed">assumed on Lean 4.35.0</span></li>
+      <li>OpenAI&#8217;s Lean theorem of the strip, at commit <code>3344da59</code> <span class="st st-cited">closes it on Lean 4.34.1</span></li>
+    </ul>
+    <div class="bar" aria-hidden="true"></div>
+    <span class="label">Miller.Closed.primeWitness</span>
+    <p class="conclusion">Every odd composite <var>n</var>&nbsp;&gt;&nbsp;1 has a prime Miller witness <var>p</var>&nbsp;&lt;&nbsp;<var>n</var> with <var>p</var>&nbsp;&#8804;&nbsp;2(log&nbsp;<var>n</var>&#8202;/&#8202;log&nbsp;9)<sup>8</sup>. At <var>n</var>&nbsp;=&nbsp;9 this is attained, so the coefficient is optimal over all odd composites.</p>
+    <p class="caveat">For every other odd composite, a prime witness <var>p</var>&nbsp;&#8804;&nbsp;(0.49&nbsp;log&nbsp;<var>n</var>)<sup>8</sup> exists. An executable test that scans the bases up to this cutoff is proved correct for odd <var>n</var>&nbsp;&gt;&nbsp;1. Unconditionality on Lean 4.34.1 rests on OpenAI&#8217;s theorem.</p>
+  </div>
+
+  <p>Under full Dirichlet GRH, Bach gives a 2(log&nbsp;<var>n</var>)<sup>2</sup> witness bound, and the companion bridge above proves (21/5)(log&nbsp;<var>n</var>)<sup>2</sup>. Both quadratic cutoffs grow more slowly than this eighth-power cutoff.</p>
+
+  <div class="ledger">
+    <div class="new">
+      <h3>What appears new</h3>
+      <ul>
+        <li>The optimal uniform coefficient 2/(log&nbsp;9)<sup>8</sup> of (log&nbsp;<var>n</var>)<sup>8</sup> over all odd composites, fixed by the single input <var>n</var>&nbsp;=&nbsp;9.</li>
+        <li>The cutoff (0.49&nbsp;log&nbsp;<var>n</var>)<sup>8</sup> away from 9, which lowers an earlier recorded 0.529 and handles the small inputs explicitly.</li>
+        <li>Both results in Lean, on two pins: conditional on the strip, and closed with OpenAI&#8217;s theorem.</li>
+      </ul>
+    </div>
+    <div class="notnew">
+      <h3>What is not new</h3>
+      <ul>
+        <li>Exponent eight from the seven-eighths strip. Sandlund derived it for Miller&#8217;s test; Montgomery and Vaughan give the fixed-strip estimate.</li>
+        <li>Teal-sea&#8217;s Theorem&nbsp;2 gives a uniform (0.7&nbsp;log&nbsp;<var>n</var>)<sup>8</sup> Miller bound. Discoveryathome, crediting Geoffrey Irving&#8217;s zero-pairing argument, records a prime witness through max(41,&nbsp;(0.529&nbsp;log&nbsp;<var>n</var>)<sup>8</sup>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="checked">
+    <h3>How it was checked</h3>
+    <p>Two offline builds. On Lean 4.35.0, with the strip as an explicit premise, all 104 local modules compile and pass a targeted kernel replay. On Lean 4.34.1, where OpenAI&#8217;s theorem supplies the strip, all 105 do. On each pin the seven headline theorems use exactly <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+  </div>
+
+  <div class="limits">
+    <h3>What is not established</h3>
+    <ul>
+      <li>The best constant on a tail, the optimal exponent, and priority for the exact coefficient are open.</li>
+      <li>No human referee. The proof, the conductor correction and one committee review share the same model family, GPT-6.2 Astra.</li>
+      <li>The default network build of the 4.34.1 route has not been tested end to end for this release.</li>
+    </ul>
+  </div>
+
+  <p class="credits">Authors: Diana Sulmone; Astra (GPT-6.2 Astra), first among the AI authors. System coordination: Jarvis, Diana Sulmone&#8217;s self-hosted home AI system. AI coordination: Claude Opus 5.5. The libraries build on senamakel&#8217;s work, PrimeNumberTheoremAnd and Mathlib; OpenAI supplied the seven-eighths theorem used on Lean 4.34.1.</p>
+
+  <ul class="links">
+    <li><a href="https://github.com/sulmone/ai-research-gpl/tree/main/sharp-miller-cutoff">README</a></li>
+    <li><a href="https://github.com/sulmone/ai-research-gpl/tree/main/sharp-miller-cutoff/code">Code</a></li>
+    <li><a href="https://github.com/sulmone/ai-research-gpl/blob/main/sharp-miller-cutoff/NOVELTY.md">Prior-art search</a></li>
+    <li><a href="https://github.com/sulmone/ai-research-gpl/blob/main/sharp-miller-cutoff/CHECKS.md">Checks</a></li>
+    <li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean#L19">OpenAI&#8217;s strip theorem</a></li>
+    <li class="top"><a href="#contents">Back to contents</a></li>
+  </ul>
+</article>
+
+<!-- ============ lean4lean-tilttheory ============ -->
+<article class="project" id="tilttheory" aria-labelledby="tilttheory-h">
+  <div class="rail">
+    <span class="st st-reviewed">reviewed</span>
+    <p class="rail-note">Reviewed by the AI committee in three rounds (all three: ready after minor fixes; fixes applied). The short report has not been reviewed as a whole; its addendum section was. The addendum of 2026-11-28 was checked by the committee and by an outside model.</p>
+    <p class="rail-note topic-note">Checks a Lean proof independently.</p>
+  </div>
+  <h2 id="tilttheory-h">One <code>have</code> that pushes lean4lean past a 32&nbsp;GiB cap</h2>
+  <p class="folder-line"><code>lean4lean-tilttheory</code> in sulmone/ai-research, a tooling fix. Report: 5 pages.</p>
+
+  <p>A one-file change to one Lean definition (<code>tiltTheory</code>, in <code>leanprover-community/riemann-hypothesis</code>) lets lean4lean, an independent checker for Lean proofs, check that definition with all its dependencies in 3&nbsp;min 39&nbsp;s at 1.85&nbsp;GB, where the unchanged definition is killed at a 32&nbsp;GiB memory cap. The change removes one <code>have</code> and applies the bound lemma in place. The type of <code>tiltTheory</code> and every theorem statement stay the same, and the new definition is definitionally equal to the old one.</p>
+
+  <div class="tablewrap">
+    <table>
+      <caption>lean4lean on <code>New.Variety.tiltTheory</code> and its dependencies, on the repository&#8217;s <code>main</code> (Lean v4.37.0-rc1). The two runs differ only by the change.</caption>
+      <thead><tr><th scope="col"><code>tiltTheory</code></th><th scope="col">lean4lean</th><th scope="col">Time</th><th scope="col">Peak memory</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">unchanged</th><td>killed at the 32&nbsp;GiB cap, no verdict</td><td>20&nbsp;min 40&nbsp;s</td><td>reached the 32&nbsp;GiB cap</td></tr>
+        <tr><th scope="row">with the change</th><td>accepted</td><td>3&nbsp;min 39&nbsp;s</td><td>1.85&nbsp;GB</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>A script checks every reported number against the run records: 490 numbers match, 10 are exempt (not measurements), and none mismatches. It compares numbers with records, not meanings.</p>
+
+  <div class="ledger">
+    <div class="new">
+      <h3>What this package adds (all measured)</h3>
+      <ul>
+        <li>The finding that the merged pull request <a href="https://github.com/leanprover-community/riemann-hypothesis/pull/5666">#5666</a> alone does not fix it.</li>
+        <li>The effect of removing the <code>have</code>, on two toolchains, and a controlled bisection that points to the <code>have</code> together with the flat structure instance.</li>
+        <li>A localization to the one definition: everything in the unchanged export except <code>def tiltTheory</code> passes.</li>
+        <li><code>ReproA</code>, a 30-line Mathlib-only file on which lean4lean&#8217;s memory grows to a 16&nbsp;GiB cap, while Lean&#8217;s kernel checks it in seconds. We think, without demonstration, that it is related to the <code>tiltTheory</code> case.</li>
+      </ul>
+    </div>
+    <div class="notnew">
+      <h3>What is not new</h3>
+      <ul>
+        <li>The change itself. Pull request <a href="https://github.com/leanprover-community/riemann-hypothesis/pull/5996">#5996</a> of the repository (closed without merge) proposed the same removal inside a larger change. The idea is not ours.</li>
+        <li>The problem. Andrew Sutherland&#8217;s verification page documented it earlier, on another machine.</li>
+        <li>The stop at a different declaration (below). Issue <a href="https://github.com/leanprover-community/riemann-hypothesis/issues/7560">#7560</a> reports it with its cause, and pull request <a href="https://github.com/leanprover-community/riemann-hypothesis/pull/8358">#8358</a> proposes a fix. Lean issue <a href="https://github.com/leanprover/lean4/issues/15607">leanprover/lean4#15607</a> is a related report. A second small file here, <code>ReproB</code>, reproduces the behaviour independently.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="limits">
+    <h3>What remains open</h3>
+    <ul>
+      <li>End-to-end lean4lean verification of <code>main</code> is not done. On the whole export, lean4lean stops at a different declaration (&#8220;deep recursion detected&#8221;), with or without the change. Lean&#8217;s own replay checker rejects that declaration too, although the build accepts it. This is a discrepancy between build and replay; it is not a demonstration of unsoundness.</li>
+      <li>Why lean4lean is slow on the <code>have</code> is a hypothesis. The link between <code>ReproA</code> and <code>tiltTheory</code> is not demonstrated.</li>
+      <li>No human has refereed this work. Wall times are indicative: other jobs shared the machine during timing runs.</li>
+    </ul>
+  </div>
+
+  <ul class="links">
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/lean4lean-tilttheory">README</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/lean4lean-tilttheory/paper/paper.pdf">Report (PDF)</a> <span class="pages">5 pages</span></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/lean4lean-tilttheory/code">Code</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/lean4lean-tilttheory/results">Run records</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/lean4lean-tilttheory/CHECKS.md">Checks</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/lean4lean-tilttheory/review">Review record</a></li>
+    <li class="top"><a href="#contents">Back to contents</a></li>
+  </ul>
+</article>
+
+<!-- ============ independent-replays ============ -->
+<!-- Sourced from ai-research/independent-replays (README, AUTHORS, CHECKS); SOURCES.md, IR rows. -->
+<article class="project" id="replays" aria-labelledby="replays-h">
+  <div class="rail">
+    <span class="st st-reviewed">checked by AI systems</span>
+    <p class="rail-note">AI systems prepared and checked the evidence. No human peer review. No separate committee verdict on this snapshot.</p>
+    <p class="rail-note topic-note">Checks Lean proofs independently.</p>
+  </div>
+  <h2 id="replays-h">Independent Lean replays</h2>
+  <p class="folder-line"><code>independent-replays</code> in sulmone/ai-research. Reports, measurement records and audit tools; no proof code.</p>
+
+  <p>Four reports describe independent checks of existing Lean proofs, by others and by this project. Each identifies its targets, inputs, checker and coverage. The upstream authors keep the credit for their mathematics and formalizations.</p>
+
+  <div class="tablewrap">
+    <table class="replays">
+      <caption>What Lean checked, per report</caption>
+      <thead><tr><th scope="col">Result</th><th scope="col">What Lean checked</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Cureton&#8211;Thorner zero-free region</th><td>Both solution theorems match the challenge. All 5,510 modules compiled. Stock checks on two machines cover 5,509 distinct modules. The remaining stock check hit the 120&nbsp;GiB cap after 647&nbsp;s; a separate Lean kernel driver accepted its one local declaration.</td></tr>
+        <tr><th scope="row">Xu&#8217;s Artin primitive-root theorem</th><td>A second machine compiled all 3,214 modules. The infinitude theorem and its prime set match the challenge. Xu&#8217;s replay passed all 1,684 scheduled stock checks, including the reference challenge, out of 3,214 compiled modules.</td></tr>
+        <tr><th scope="row">Conditional deterministic discrete logarithms</th><td>The rebuilt root checks at Formalpedia&#8217;s published type. The theorem takes both Appendix&nbsp;D assumptions; the replay supplies the reduction and leaves them open.</td></tr>
+        <tr><th scope="row">GRH bridge with constant 21/5</th><td>A second machine rebuilt the bridge and stock-checked all 270 bridge modules. All 120 axiom records match the first machine. The published GPL revision differs from the replayed inputs only in five documentation files and the package-A pin; a separate release-revision check verifies that named delta.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The records can be checked without installing Lean: one command verifies the checksums, and a second recalculates coverage from the module ledgers.</p>
+
+  <div class="limits">
+    <h3>What is not established</h3>
+    <ul>
+      <li>No human peer review. AI systems prepared and checked the evidence.</li>
+      <li>For the bridge replay, a public revision containing the tested inputs is unavailable for this snapshot.</li>
+      <li>The conditional discrete-logarithm theorem still takes both Appendix&nbsp;D assumptions; the replay leaves them open.</li>
+    </ul>
+  </div>
+
+  <p class="credits">Diana Sulmone directed two separately configured AI systems: GPT-6.2 Astra for the reviewer&#8217;s reconstruction, and GPT-6.2 Astra workers through Codex for the independent checks and records. System coordination: Jarvis, Diana Sulmone&#8217;s self-hosted home AI system. AI coordination: Claude Opus 5.5.</p>
+
+  <ul class="links">
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/independent-replays">README</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/independent-replays/records">Records</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/independent-replays/CHECKS.md">Checks</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/independent-replays/NOVELTY.md">Prior work</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/independent-replays/AUDIT.md">Audit</a></li>
+    <li class="top"><a href="#contents">Back to contents</a></li>
+  </ul>
+</article>
+
+</main>
+
+<footer class="foot">
+  <p>Code and papers: <a href="https://github.com/sulmone/ai-research">sulmone/ai-research</a> (Apache License&nbsp;2.0) and <a href="https://github.com/sulmone/ai-research-gpl">sulmone/ai-research-gpl</a> (GNU GPL v3.0; vendored files keep their upstream licences and notices). The content of this site, including its figures, is under the Apache License&nbsp;2.0.</p>
+  <p>The status shown here reflects the release. The repositories are the source of truth. Last updated 2026-11-28 (UTC).</p>
+</footer>
+
+</div>
+</body>
+</html>
