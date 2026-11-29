@@ -20,6 +20,7 @@
     <ul>
       <li><a href="index.html">Overview</a></li>
       <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="progress.html">Progress log</a></li>
       <li><a href="index.html#next">What&#8217;s next</a></li>
       <li><a href="checking.html">How it is checked</a></li>
       <li><a href="index.html#how">How the work is done</a></li>
@@ -65,7 +66,7 @@
       </div>
       <p class="paper-status"><span class="st st-proved">conditional paper result</span> <span class="st st-assumed">unrefereed</span></p>
       <p class="paper-by">Diana Sulmone and Astra (GPT-6.2 Astra), 29&nbsp;November 2026.</p>
-      <p class="paper-abstract">For a finite field F<sub><var>p</var><sup><var>n</var></sup></sub> given by an irreducible polynomial of degree <var>n</var> over F<sub><var>p</var></sub>, with <var>b</var>&nbsp;=&nbsp;&#8968;log<sub>2</sub>&nbsp;<var>p</var><sup><var>n</var></sup>&#8969;, and units <var>a</var>, <var>h</var>, a uniform deterministic algorithm decides whether <var>h</var>&nbsp;&#8712;&nbsp;&#10216;<var>a</var>&#10217; and, if so, returns the least nonnegative <var>x</var> with <var>a</var><sup><var>x</var></sup>&nbsp;=&nbsp;<var>h</var>, in <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> time and polynomial space. One machine serves every <var>p</var> and <var>n</var>, including characteristic two and growing degree, without factoring <var>p</var><sup><var>n</var></sup>&#8722;1. The premises are those of version&nbsp;1; prime fields are the case <var>n</var>&nbsp;=&nbsp;1. Version&nbsp;2. Conditional; AI-produced and AI-checked; no human referee.</p>
+      <p class="paper-abstract">For a finite field F<sub><var>p</var><sup><var>n</var></sup></sub> given by an irreducible polynomial of degree <var>n</var> over F<sub><var>p</var></sub>, with <var>b</var>&nbsp;=&nbsp;&#8968;log<sub>2</sub>&nbsp;<var>p</var><sup><var>n</var></sup>&#8969;, and units <var>a</var>, <var>h</var>, a uniform deterministic algorithm decides whether <var>h</var>&nbsp;&#8712;&nbsp;&#10216;<var>a</var>&#10217; and, if so, returns the least nonnegative <var>x</var> with <var>a</var><sup><var>x</var></sup>&nbsp;=&nbsp;<var>h</var>, in <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> time and polynomial space. One machine serves every <var>p</var> and <var>n</var>, including characteristic two and growing degree, without factoring <var>p</var><sup><var>n</var></sup>&#8722;1. The premises are those of version&nbsp;1; prime fields are the case <var>n</var>&nbsp;=&nbsp;1. Version&nbsp;2 (release&nbsp;3.0.0). Conditional; AI-produced and AI-checked; no human referee.</p>
       <ul class="links">
         <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.pdf">Paper (PDF)</a> <span class="pages">15 pages</span></li>
         <li><a href="#deterministic-dlp">Project section</a></li>
@@ -252,7 +253,7 @@
   <div class="limits">
     <h3>What is not established</h3>
     <ul>
-      <li>No human referee has checked the paper-only arguments. No proof here is machine-checked.</li>
+      <li>No human referee has checked the paper-only arguments. No proof in this project is machine-checked.</li>
       <li>Every statement about D.1&#8217;s interior is conditional on OpenAI&#8217;s unrefereed Appendix&nbsp;D as printed.</li>
       <li>The parity lift for growing packet length, and a general lower bound for the counting task, are open. At <var>L</var>&nbsp;=&nbsp;32 the full-family index is open.</li>
       <li>For version&nbsp;3.3, GPT-6.2 Astra (through Codex) found the counterexamples and wrote the scan and the membership certificate. The Astra review seat used the same model.</li>
@@ -284,7 +285,7 @@
     <p class="rail-note topic-note">Answers: how far the published counting engines reach.</p>
   </div>
   <h2 id="deterministic-dlp-h">Deterministic discrete logarithms in every finite field</h2>
-  <p class="folder-line"><code>deterministic-discrete-log</code> in sulmone/ai-research. New paper, version&nbsp;2: &#8220;Deterministic discrete logarithms in every finite field in time 2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup> and polynomial space, assuming the counting theorems of Anthropic&#8217;s refutation of the Exponential Time Hypothesis&#8221; (15 pages). Version&nbsp;1 covered prime fields. Earlier papers: the one-sixth paper (5 pages) and &#8220;Short integer factors and coefficient digits in deterministic prime-field discrete logarithms&#8221; (revision&nbsp;3, 6 pages), with notes and Lean code.</p>
+  <p class="folder-line"><code>deterministic-discrete-log</code> in sulmone/ai-research. New paper, version&nbsp;2 (release&nbsp;3.0.0): &#8220;Deterministic discrete logarithms in every finite field in time 2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup> and polynomial space, assuming the counting theorems of Anthropic&#8217;s refutation of the Exponential Time Hypothesis&#8221; (15 pages). Version&nbsp;1 covered prime fields. Earlier papers: the one-sixth paper (5 pages) and &#8220;Short integer factors and coefficient digits in deterministic prime-field discrete logarithms&#8221; (revision&nbsp;3, 6 pages), with notes and Lean code.</p>
 
   <p>The package has four parts: the new bilinear algorithm; the earlier factor-base papers; Lean work toward removing the counting premise that ePrint 2026/3020 assumes; and restricted results and barriers.</p>
 

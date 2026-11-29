@@ -701,16 +701,15 @@ tbody th { font-weight: 700; }
   table.compare.log .num { text-align: left; }
   table.compare.log td, table.compare.log td:nth-child(3) { padding-top: 0.2rem; width: auto; }
   .links .top { margin-left: 0; flex-basis: 100%; }
-  /* the site navigation stays on one line and scrolls sideways;
-     it runs to the screen edge, so a cut-off label shows there is more */
+  /* the site navigation wraps onto further lines, so every item stays
+     visible; each label stays on one line */
   .masthead { display: block; padding: 1rem 0 0.5rem; }
-  .masthead nav { margin: 0.25rem -1.1rem 0 -0.4rem; }
+  .masthead nav { margin: 0.25rem 0 0 -0.4rem; }
   .masthead nav ul {
-    flex-wrap: nowrap; gap: 1rem; font-size: 0.92rem; white-space: nowrap;
-    overflow-x: auto; scrollbar-width: thin;
-    padding: 0.4rem 1.1rem 0.45rem 0.4rem; /* room for the focus outline */
+    flex-wrap: wrap; gap: 0.15rem 1rem; font-size: 0.92rem;
+    padding: 0.4rem 0 0.45rem 0.4rem; /* room for the focus outline */
   }
-  .masthead nav li { flex: none; margin: 0; }
+  .masthead nav li { flex: none; margin: 0; white-space: nowrap; }
   .rule .label { font-size: 0.72rem; }
   .plate { padding: 0.35rem; }
 }
