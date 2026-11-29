@@ -328,6 +328,7 @@
   </div>
 
   <p>The supplement uses the same assumptions as Theorem&nbsp;1. An independent AI audit (of the first version) and all three seats of an AI committee (after one revision) accepted its conditional result; Theorem&nbsp;1 has had more review rounds. Neither has been peer reviewed.</p>
+  <p class="progress-note">Since release&nbsp;1.0, later rounds have lowered the constant under the same assumptions. The best result accepted by all three committee seats is <span class="m"><var>c</var>&nbsp;=&nbsp;7/3</span>. The lowest audited coefficient in release&nbsp;1.0.1 is <span class="m"><var>c</var>&nbsp;&#8776;&nbsp;2.1546</span>. The proofs are not yet published. <a href="progress.html">See the dated progress log, with the review status and a SHA-256 of each frozen proof</a>.</p>
 
   <div class="tablewrap">
     <table class="compare" role="table">
@@ -518,7 +519,7 @@
 
   <div class="checked">
     <h3>How it was checked</h3>
-    <p>A scripted release gate rebuilds everything from source, grh-lean included. It checks the axioms of every theorem, replays the bridge&#8217;s modules in Lean&#8217;s kernel (270 of 270 accepted), re-checks the certificate data with a second kernel, lean4lean, and runs negative tests, including a tampered certificate. A second machine rebuilt the bridge and stock-checked all 270 bridge modules; all 120 axiom records match the first machine (<a href="#replays">independent-replays</a>).</p>
+    <p>A scripted release gate rebuilds the bridge from source, compiling grh-lean along the way (grh-lean&#8217;s own kernel replay is a separate record). It checks the axioms of the 120 declarations listed in <code>scripts/Axioms.lean</code> (113 use exactly the three standard axioms, 7 a subset), replays the bridge&#8217;s 270 modules and nine package-A and 145 Rudich&#8211;Rousseau modules in Lean&#8217;s kernel (all accepted; grh-lean and Mathlib are not replayed there), re-checks the 160 certificate data modules with a second kernel, lean4lean (160 of 160), and runs negative tests, including a tampered certificate. The full gate passed on the published commit, across two hosts (<a href="https://github.com/sulmone/ai-research-gpl/blob/main/grh-lean-bach-bridge/CHECKS.md">CHECKS.md</a>, section 12a). In a separate, earlier replay, stock <code>leanchecker</code> accepted all 270 bridge modules on a second machine, and all 120 axiom records matched (<a href="#replays">independent-replays</a>).</p>
   </div>
 
   <div class="limits">
@@ -526,7 +527,7 @@
     <ul>
       <li>No human referee has reviewed it.</li>
       <li>Improving 21/5 for this all-moduli subgroup bound using only the standard axioms remains open. lls-grh&#8217;s constant 2 rests on fifteen <code>native_decide</code> chunks.</li>
-      <li>The public pin of <code>grh-lean-consequences</code> is set at release, when the release gate rebuilds everything from the published sources.</li>
+      <li>The bridge pins <code>grh-lean-consequences</code> to the released commit <code>35837ed</code> of sulmone/ai-research; all 36 of its Lean and Lake files match the checked hashes.</li>
     </ul>
   </div>
 

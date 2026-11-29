@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factoring constant: progress log, research notes by Diana Sulmone</title>
+<meta name="description" content="Dated results after release 1.0 on the constant c in a fixed-input expected bit cost L_N[1/3, c] for complete factorization, conditional on RH, Dirichlet GRH and the corrected KeyBreak estimates. Each row gives its review status and the SHA-256 of the frozen proof supplement.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#fdf6e3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#002b36" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+
+<header class="masthead">
+  <a class="name" href="index.html">Diana Sulmone</a>
+  <nav aria-label="Site">
+    <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="index.html#next">What&#8217;s next</a></li>
+      <li><a href="checking.html">How it is checked</a></li>
+      <li><a href="index.html#disclosure">AI disclosure</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero hero-plain" aria-labelledby="title">
+  <h1 id="title">Factoring constant: progress since release 1.0</h1>
+  <p class="lede">Release&nbsp;1.0 gives a randomized algorithm for the complete factorization of each fixed integer <var>N</var>&nbsp;&#8805;&nbsp;2. Its expected bit cost is at most <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;2.495]</span>, under RH and Dirichlet GRH and the corrected KeyBreak estimates (<a href="projects.html#rigorous-factoring">project</a>). This page lists later results on the constant <var>c</var>, with the same assumptions and the same cost model. Each row gives its review status today. The proof supplements are not yet published. Each row gives the SHA-256 of the frozen audit copy of its supplement. Readers can compare the release&nbsp;1.1 files with these hashes.</p>
+  <p class="byline">These are paper proofs reviewed by AI systems. No human referee has checked them. The coefficients are asymptotic. The practical crossover is unknown.</p>
+</section>
+
+<section class="sec" aria-labelledby="log">
+  <div class="rail"><h2 id="log">The log</h2><p>Newest last. Times are UTC on 28&nbsp;November 2026 unless the row says 29&nbsp;November.</p></div>
+  <div class="tablewrap">
+    <table class="compare" role="table">
+      <caption>Results on <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;<var>c</var>]</span> after release&nbsp;1.0. &#8220;Audit&#8221;: an independent AI audit, page by page against KeyBreak, with the cost bounds independently checked by script. &#8220;Committee&#8221;: the three-seat AI committee (GPT-6.2 Astra, Gemini&nbsp;4 Carbon, Claude Fable&nbsp;5.2).</caption>
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="num">Coefficient <var>c</var> (decimals rounded; exact value in the row)</th><th role="columnheader" scope="col">Review status</th><th role="columnheader" scope="col">Frozen supplement, SHA-256</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row" class="num">2.4829</th><td role="cell"><span class="st st-reviewed">audit; committee 3 of 3</span> Exact coefficient 79700976721/32099715000. Same design as 1.0, with KeyBreak&#8217;s original density floors. 22:32.</td><td role="cell"><code>dafd021ae95ad8e86c5145a6522a40d1edb62b7b635752e7037759c1c33523a7</code></td></tr>
+        <tr role="row"><th role="rowheader" scope="row" class="num">2.4794</th><td role="cell"><span class="st st-review">audit</span> Exact coefficient 276637657422611/111574509075000. Changes the field law. 23:21.</td><td role="cell"><code>57fdc407b86c651d449b53d42b39375c92d2cccfdb39f4ce5257332e8e5c20b3</code></td></tr>
+        <tr role="row"><th role="rowheader" scope="row" class="num">7/3&nbsp;&#8776;&nbsp;2.3333</th><td role="cell"><span class="st st-reviewed">audit; committee 3 of 3</span> A new cutoff rule in the descent, and binary Jacobi symbols for the signs. Probe construction sets the bound. 23:21.</td><td role="cell" rowspan="2"><code>ae39448227e83cea539c0a6665940af54c3dcd5c6c36912d5d58147f8b9cfd41</code></td></tr>
+        <tr role="row"><th role="rowheader" scope="row" class="num">913/400&nbsp;=&nbsp;2.2825</th><td role="cell"><span class="st st-review">audit; committee 2 of 3</span> Faster multiplication in probe construction. One seat found a gap: the sign routine reduces a large input by schoolbook division. The seat judged it repairable with the fast multiplier.</td></tr>
+        <tr role="row"><th role="rowheader" scope="row" class="num">2.2532</th><td role="cell"><span class="st st-review">audit</span> Exact coefficient 225318319/100000000. Short probes, using the unconditional zero-free strip of Cureton and Thorner, which a separate audit found applies here. 23:57.</td><td role="cell"><code>bdda386ff14e0619944c8fef418378a7b8edafbf3b336b7bafa4db454e1e8d34</code></td></tr>
+        <tr role="row"><th role="rowheader" scope="row" class="num">2.2484</th><td role="cell"><span class="st st-review">audit</span> Exact coefficient 22483550201/10000000000. A revised terminal mean condition. 00:11 (29&nbsp;November).</td><td role="cell"><code>06b77037e6f4522f8b4ce090cc24bad6ff819aadb0b516ec327d0d34de7475f2</code></td></tr>
+        <tr role="row"><th role="rowheader" scope="row" class="num">2.248355</th><td role="cell"><span class="st st-review">audit</span> Exact coefficient 2248355020065373/10<sup>15</sup>. A finite program of 2<sup>54</sup> bands. 00:23 (29&nbsp;November).</td><td role="cell"><code>1b45c71fa18b19edaba5877c62fbc86130cef116cca7c3b2a4d12b6dc7e93a3c</code></td></tr>
+        <tr role="row"><th role="rowheader" scope="row" class="num">2.169</th><td role="cell"><span class="st st-review">audit</span> All 128 private screens tie at the bound. 00:41 (29&nbsp;November).</td><td role="cell"><code>7de6f1b7c37744e9191f336563d812f57b910cf1f50601c2be20fac1684f515e</code></td></tr>
+        <tr class="this" role="row"><th role="rowheader" scope="row" class="num">2.15463</th><td role="cell"><span class="st st-review">audit</span> Exact coefficient 21546302153/10<sup>10</sup>. Every private screen attains the bound. A 512-band version gives 2.155. 00:56 (29&nbsp;November).</td><td role="cell"><code>4db41ccc589367b3448d3d69f276821ec3a4e09874894d8da3c2c3bb94c9d941</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Reviews included through 01:09 UTC, 29&nbsp;November 2026. Later results appear here only after an independent audit. With the current terminal yield and search-area charges, the last descent step alone requires <var>c</var>&nbsp;&#8805;&nbsp;(64/9)<sup>1/3</sup>&nbsp;&#8776;&nbsp;1.923, the heuristic number field sieve coefficient.</p>
+</section>
+
+<section class="sec" aria-labelledby="credit">
+  <div class="rail"><h2 id="credit">Credit</h2></div>
+  <p>Diana Sulmone directed the work. The starting point is the 1.0 result: the staged-screening design from the agent system whose model is GPT-6.2 Astra, the two-width supplement, and KeyBreak&#8217;s descent. KeyBreak builds on the factoring-connection manuscripts of Kasper Nielsen. The later rounds were written by a researcher agent (GPT-6.2 Astra) and checked by a checker agent (GPT-6.2 Sol). Independent audits were done by GPT-6.2 Astra through Codex. Committee review was done by GPT-6.2 Astra, Gemini&nbsp;4 Carbon and Claude Fable&nbsp;5.2. Jarvis, Diana Sulmone&#8217;s self-hosted home AI system, did system coordination, and Claude Opus&nbsp;5.5 did AI coordination.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>Code and papers: <a href="https://github.com/sulmone/ai-research">sulmone/ai-research</a> (Apache License&nbsp;2.0) and <a href="https://github.com/sulmone/ai-research-gpl">sulmone/ai-research-gpl</a> (GNU GPL v3.0; vendored files keep their upstream licences and notices). The content of this site, including its figures, is under the Apache License&nbsp;2.0.</p>
+  <p>The status shown here reflects release 1.0.1. The repositories are the source of truth. Last updated 2026-11-29 (UTC).</p>
+</footer>
+
+</div>
+</body>
+</html>
