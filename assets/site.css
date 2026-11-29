@@ -543,6 +543,10 @@ table.compare tr.this th, table.compare tr.this td { color: var(--ink-strong); f
 table.compare tr.this td:last-child { font-weight: 400; }
 table.compare tr.this { box-shadow: inset 3px 0 0 var(--green); }
 table.compare tr.this th { padding-left: 0.7rem; }
+/* progress-log tables: the long header wraps, so the review status and the
+   full SHA-256 (which may break anywhere) fit the column */
+table.compare.log thead .num { white-space: normal; }
+table.compare.log td:nth-child(3) { width: 34%; }
 
 .checked { margin: 0.4rem 0 0.6rem; }
 .project h3.part { margin: 1.8rem 0 0.6rem; font-size: 1.15rem; }
@@ -692,6 +696,10 @@ tbody th { font-weight: 700; }
   table.compare .num { padding-right: 0; }
   table.compare tr.this { padding-left: 0.7rem; }
   table.compare tr.this th { padding-left: 0; }
+  /* progress-log tables: coefficient, then status, then hash, stacked */
+  table.compare.log tr { grid-template-columns: minmax(0, 1fr); }
+  table.compare.log .num { text-align: left; }
+  table.compare.log td, table.compare.log td:nth-child(3) { padding-top: 0.2rem; width: auto; }
   .links .top { margin-left: 0; flex-basis: 100%; }
   /* the site navigation stays on one line and scrolls sideways;
      it runs to the screen edge, so a cut-off label shows there is more */
