@@ -117,6 +117,7 @@
       <span class="label">rigorous-factoring</span>
       <p class="conclusion">Under the assumptions of Theorem&nbsp;1, the supplement&#8217;s two-width algorithm completely factors each fixed input <var>N</var>&nbsp;&#8805;&nbsp;2 with expected bit cost at most <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;2.495]</span> as <var>N</var> grows (exact fixed-slack coefficient 1972088177/790447500&nbsp;&#8776;&nbsp;2.49490).</p>
       <p class="caveat">KeyBreak&#8217;s bound under Dirichlet GRH is <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;2.97]</span>. The steps after the Lean theorems, and the bound itself, are paper arguments with AI review only. The main paper&#8217;s Theorem&nbsp;1 gives <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;2.510]</span>; it has had more review rounds than the supplement.</p>
+      <p class="caveat"><strong>Later, proofs not yet published: <span class="m"><var>c</var>&nbsp;=&nbsp;7/3</span> (independent AI audit and all three AI committee seats) and <span class="m"><var>c</var>&nbsp;&#8776;&nbsp;2.1546</span> (independent AI audit). <a href="progress.html">Progress log</a>.</strong></p>
     </div>
 
     <div class="rule" role="group" aria-label="Result of grh-lean-consequences and its premises">
@@ -212,7 +213,7 @@
     <li>
       <h4><a href="projects.html#rigorous-factoring">Conditional upper bound for complete factorization: expected bit cost at most <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;2.495]</span></a></h4>
       <p class="where"><code>rigorous-factoring</code> <span class="st st-reviewed">AI-audited preprint</span></p>
-      <p>Applies machine-checked RH and Dirichlet GRH to classical integer factoring. A randomized algorithm returns the complete prime factorization of every fixed integer <var>N</var>&nbsp;&#8805;&nbsp;2, lowering KeyBreak&#8217;s coefficient under Dirichlet GRH from 2.97 to 2.495 (two-width supplement; the main paper&#8217;s Theorem&nbsp;1 gives 2.510). Lean proves a finite counting step; the deduction of the factoring bound is a paper proof.</p>
+      <p>Applies machine-checked RH and Dirichlet GRH to classical integer factoring. A randomized algorithm returns the complete prime factorization of every fixed integer <var>N</var>&nbsp;&#8805;&nbsp;2, lowering KeyBreak&#8217;s coefficient under Dirichlet GRH from 2.97 to 2.495 (two-width supplement; the main paper&#8217;s Theorem&nbsp;1 gives 2.510). Lean proves a finite counting step; the deduction of the factoring bound is a paper proof. Later, proofs not yet published: <span class="m"><var>c</var>&nbsp;=&nbsp;7/3</span> (independent AI audit and all three AI committee seats) and <span class="m"><var>c</var>&nbsp;&#8776;&nbsp;2.1546</span> (independent AI audit). <a href="progress.html">Progress log</a>.</p>
       <ul class="links">
         <li><a href="https://github.com/sulmone/ai-research/blob/main/rigorous-factoring/paper/paper.pdf">Paper (PDF)</a> <span class="pages">16 pages</span></li>
         <li><a href="https://github.com/sulmone/ai-research/tree/main/rigorous-factoring/code">Code</a></li>
@@ -280,8 +281,13 @@
 </section>
 
 <section class="sec" id="next" aria-labelledby="next-h">
-  <div class="rail"><h2 id="next-h">What&#8217;s next</h2><p class="asof">As of 28&nbsp;November 2026</p><p>Research in progress. A dashed bar means not yet established. Nothing in this list is a result, and no item has a target date.</p></div>
+  <div class="rail"><h2 id="next-h">What&#8217;s next</h2><p class="asof">As of 29&nbsp;November 2026</p><p>Research in progress. A dashed bar means not yet established. Nothing in this list is a result, and no item has a target date.</p></div>
   <ul class="goals">
+    <li>
+      <h3>Publishing the lower factoring constants</h3>
+      <p>The proof supplements in the <a href="progress.html">progress log</a> are not yet published. We plan to publish the frozen copies and verify that each file&#8217;s SHA-256 matches the log. We also plan to complete AI committee review of the lowest rows and check the cost arithmetic in Lean. Finite experiments would serve as a secondary check.</p>
+      <p class="goal-status"><span class="st st-soon">in progress</span></p>
+    </li>
     <li>
       <h3>The full deterministic discrete-log target</h3>
       <p>The deterministic time bound <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> is an open problem. We are investigating whether a uniform verifier for long integer products, with <var>O</var>(<var>b</var>) bit edges, can reach it under the stated assumptions. No such verifier has been built.</p>
@@ -348,7 +354,7 @@
 
 <footer class="foot">
   <p>Code and papers: <a href="https://github.com/sulmone/ai-research">sulmone/ai-research</a> (Apache License&nbsp;2.0) and <a href="https://github.com/sulmone/ai-research-gpl">sulmone/ai-research-gpl</a> (GNU GPL v3.0; vendored files keep their upstream licences and notices). The content of this site, including its figures, is under the Apache License&nbsp;2.0.</p>
-  <p>The status shown here reflects the release. The repositories are the source of truth. Last updated 2026-11-28 (UTC).</p>
+  <p>The status shown here reflects the release. The repositories are the source of truth. Last updated 2026-11-29 (UTC).</p>
 </footer>
 
 </div>
