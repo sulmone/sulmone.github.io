@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How this work is checked: research notes by Diana Sulmone</title>
 <meta name="description" content="The common release process: claim labels, clean re-runs, axiom checks, a prior-art search and an AI review committee; the review record of each project; and the limits of that process.">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#fdf6e3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#002b36" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fdf6e3">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -23,6 +22,7 @@
       <li><a href="projects.html">Projects</a></li>
       <li><a href="index.html#next">What&#8217;s next</a></li>
       <li><a href="checking.html" aria-current="page">How it is checked</a></li>
+      <li><a href="index.html#how">How the work is done</a></li>
       <li><a href="index.html#disclosure">AI disclosure</a></li>
     </ul>
   </nav>
@@ -32,7 +32,7 @@
 
 <section class="hero hero-plain" aria-labelledby="title">
   <h1 id="title">How this work is checked</h1>
-  <p class="lede">Most projects in the repositories go through the same steps before release. Two were handled differently: <code>rigorous-factoring</code> was audited by a separate AI agent system, and <code>independent-replays</code> was prepared and checked by AI systems with no separate committee verdict. The record table below is the source for each project. The reviewers are AI models, not human referees. No human referee has checked the paper-only arguments.</p>
+  <p class="lede">Most projects in the repositories go through the same steps before release. Two were handled differently: <code>rigorous-factoring</code> was audited by a separate AI agent system (the T3 paper, release&nbsp;2.0, was also reviewed by the three-seat AI committee), and <code>independent-replays</code> was prepared and checked by AI systems with no separate committee verdict. The record table below is the source for each project. The reviewers are AI models, not human referees. No human referee has checked the paper-only arguments.</p>
   <p class="byline">From <a href="https://github.com/sulmone/ai-research/blob/main/docs/REVIEW-PROCESS.md">docs/REVIEW-PROCESS.md</a>, the provenance sections of the project READMEs, and the projects&#8217; <code>NOVELTY.md</code> files.</p>
 </section>
 
@@ -120,8 +120,8 @@
           <td>GPT-6.2 Astra, Gemini 4 Carbon and Claude Fable 5.2 reviewed the proof and its presentation. The proof, the conductor correction and one review share the same model family. No human referee.</td>
         </tr>
         <tr>
-          <th scope="row"><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/review/prime-field.md">deterministic-discrete-log</a></th>
-          <td>The one-sixth result: one AI audit and a three-seat AI committee accepted the conditional argument; no human peer review or end-to-end Lean proof. The earlier one-eighth paper had an independent AI audit and committee review. All three seats accepted the GRH route under the stated construction; two accepted an alternative argument from a fixed zero-free strip, and the third asked for source-level verification of its analytic input. Gemini 4 Carbon proposed the product tree and later reviewed the construction. No human referee.</td>
+          <th scope="row"><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/review/bilinear/README.md">deterministic-discrete-log</a></th>
+          <td>The bilinear result: eight AI audits and three three-seat AI committee rounds. The earlier committees accepted the D.1 result and the Anthropic time transfer. A subsequent audit addressed polynomial space and uniformity, and a fresh replay confirmed it, with its key inequalities checked in Lean; no committee has reviewed that audit. The one-sixth result: one AI audit and a three-seat AI committee accepted the conditional argument; no human peer review or end-to-end Lean proof. The earlier one-eighth paper had an independent AI audit and committee review. All three seats accepted the GRH route under the stated construction; two accepted an alternative argument from a fixed zero-free strip, and the third asked for source-level verification of its analytic input. Gemini 4 Carbon proposed the product tree and later reviewed the construction. No human referee.</td>
         </tr>
         <tr>
           <th scope="row"><a href="https://github.com/sulmone/ai-research/tree/main/independent-replays">independent-replays</a></th>
@@ -130,6 +130,8 @@
       </tbody>
     </table>
   </div>
+  <h3 id="outside-reads">Outside reads of the two new papers</h3>
+  <p>Before release, two of the committee&#8217;s models also read each new paper on its own, as an anonymised PDF, without our audits or the committee&#8217;s votes: Gemini 4 Carbon, and Claude Fable 5.2 at its high and maximum effort settings. Neither found a fatal error. Fable&#8217;s last read of the factoring paper judged it publishable as an openly labelled, unrefereed preprint, and added that nothing should be treated as established until a human expert checks estimate (6), the Cureton&#8211;Thorner strip and the KeyBreak estimates. Both models also sit on the committee, so these reads are not independent of it. The reads and their caveats are in each project&#8217;s review folder (<a href="https://github.com/sulmone/ai-research/tree/main/rigorous-factoring/review">rigorous-factoring</a>, <a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log/review/bilinear">deterministic-discrete-log</a>).</p>
 </section>
 
 <section class="sec" aria-labelledby="machine">
@@ -140,7 +142,7 @@
     <li><strong>The GRH proof itself.</strong> Separately, on the author&#8217;s machine, grh-lean&#8217;s compact edition passed <code>leanchecker</code> on all 794 modules, and <code>lake comparator --paranoid</code> accepted it with all seven kernel runs.</li>
     <li><strong>The GPL-3.0 bridge.</strong> A scripted release gate rebuilds <code>grh-lean-bach-bridge</code> from source, compiling grh-lean along the way (grh-lean is replayed separately). It checks the axioms of the 120 declarations listed in <code>scripts/Axioms.lean</code>. Lean&#8217;s kernel replays all 270 bridge modules (270 of 270 accepted) and nine package-A and 145 Rudich&#8211;Rousseau modules. The full gate passed on the published commit, across two hosts. The certificates for small moduli are checked by the kernel, and again by a second kernel, lean4lean. Negative tests include a tampered certificate and a changed file of <code>grh-lean-consequences</code>. In a separate, earlier replay, stock <code>leanchecker</code> accepted all 270 bridge modules on a second machine, and all 120 axiom records matched.</li>
     <li><strong>The sharp Miller cutoff.</strong> <code>sharp-miller-cutoff</code> is built offline on two Lean pins. On 4.35.0 the seven-eighths strip is an explicit premise, so its axiom list cannot show that the strip holds; 104 of 104 local modules pass a targeted kernel replay. On 4.34.1 OpenAI&#8217;s theorem is the proof of the strip; 105 of 105 pass. The seven headline theorems on each pin use exactly the three standard axioms.</li>
-    <li><strong>Deterministic discrete logarithms.</strong> In <code>deterministic-discrete-log</code> the improved prime-field time bound is a paper argument. The release includes Lean proofs of the earlier conditional theorem and of the counting and note components listed in its <code>CHECKS.md</code>; the authors report the factor-coverage replay separately. The two general counting assumptions, <code>Closed</code> and <code>OneStep</code>, remain open.</li>
+    <li><strong>Deterministic discrete logarithms.</strong> In <code>deterministic-discrete-log</code> the bilinear time bound is a paper argument. The bilinear bound assumes the results listed in Theorem&nbsp;1.1. The earlier one-sixth and one-eighth bounds have their own hypotheses. The release includes Lean proofs of the earlier conditional theorem and of the counting and note components listed in its <code>CHECKS.md</code>; the authors report the factor-coverage replay separately. The two general counting assumptions, <code>Closed</code> and <code>OneStep</code>, remain open.</li>
     <li><strong>Independent replays.</strong> <code>independent-replays</code> holds reports and module ledgers of second checks of existing Lean proofs. A script recalculates coverage from the ledgers without Lean.</li>
     <li><strong>Computations.</strong> In <code>ecdlp-barriers</code> the discrete counts, ranks, lattices and witnesses are exact. An eigenvalue estimate and some rounded logarithms, means and ratios are floating-point summaries. They were re-run from a clean state with automatic comparison. That package has no Lean.</li>
     <li><strong>The factoring bound.</strong> In <code>rigorous-factoring</code>, nine Python programs check schedule arithmetic, exact enclosures of the coefficients and finite examples, with integer and rational comparisons. A Lean theorem covers a finite counting step; a kernel replay accepts it with only <code>propext</code> and <code>Quot.sound</code>. The supply estimates, the factor-extraction argument and the end-to-end running time are paper proofs. RH and Dirichlet GRH come from grh-lean at commit <code>72fead1</code>, which has its own build and replay record.</li>
@@ -166,7 +168,7 @@
 
 <footer class="foot">
   <p>Code and papers: <a href="https://github.com/sulmone/ai-research">sulmone/ai-research</a> (Apache License&nbsp;2.0) and <a href="https://github.com/sulmone/ai-research-gpl">sulmone/ai-research-gpl</a> (GNU GPL v3.0; vendored files keep their upstream licences and notices). The content of this site, including its figures, is under the Apache License&nbsp;2.0.</p>
-  <p>The status shown here reflects the release. The repositories are the source of truth. Last updated 2026-11-28 (UTC).</p>
+  <p>The status shown here reflects the release. The repositories are the source of truth. Last updated 2026-11-29 (UTC).</p>
 </footer>
 
 </div>

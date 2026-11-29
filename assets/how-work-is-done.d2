@@ -1,0 +1,51 @@
+# How the work is done: who does what, and where the knowledge goes.
+# Solarized Light palette. Source for how-work-is-done.svg.
+direction: down
+style: {fill: "#fdf6e3"}
+classes: {
+  person: {style: {fill: "#eee8d5"; stroke: "#073642"; font-color: "#073642"; border-radius: 8; stroke-width: 2}}
+  ai: {style: {fill: "#fdf6e3"; stroke: "#268bd2"; font-color: "#073642"; border-radius: 6}}
+  check: {style: {fill: "#fdf6e3"; stroke: "#859900"; font-color: "#073642"; border-radius: 6}}
+  store: {shape: cylinder; style: {fill: "#eee8d5"; stroke: "#b58900"; font-color: "#073642"}}
+  local: {style: {fill: "#fdf6e3"; stroke: "#6c71c4"; font-color: "#073642"; border-radius: 6; stroke-dash: 3}}
+}
+diana: "Diana Sulmone\nchooses questions,\ndecides, publishes" {class: person}
+coord: "Coordinator\n(Claude)\nplans, briefs, reads results" {class: ai}
+work: "Research" {
+  style: {fill: "#fdf6e3"; stroke: "#93a1a1"; font-color: "#586e75"}
+  pair: "Researcher + checker pair\n(GPT-6.2 Astra + a second model)" {class: ai}
+  reviewer: "Independent reviewer\n(separate agent system)" {class: ai}
+}
+checks: "Checks" {
+  style: {fill: "#fdf6e3"; stroke: "#93a1a1"; font-color: "#586e75"}
+  audit: "Independent audits\nexact arithmetic, fresh code" {class: check}
+  lean: "Lean proofs and\nfrozen replays" {class: check}
+  committee: "Review committee\nAstra, Carbon, Fable" {class: check}
+}
+memory: "What it keeps" {
+  style: {fill: "#fdf6e3"; stroke: "#93a1a1"; font-color: "#586e75"}
+  library: "Research library\nsources, summaries, index" {class: store}
+  wiki: "Wiki\ndated decisions and lessons" {class: store}
+}
+local: "Local and custom models\nroutine work, navigation,\nrecurring decisions" {class: local}
+release: "Release\npapers, code, reviews" {class: person}
+
+diana -> coord: "questions, decisions"
+coord -> work.pair: "jobs"
+work.reviewer -> coord: "audits, new results"
+work.pair -> checks.audit: "each accepted round"
+checks.audit -> checks.committee
+checks.lean -> checks.committee
+checks.committee -> coord: "votes, dissents"
+coord -> diana: "plain-language reports"
+coord -> memory.library: "stores sources"
+coord -> memory.wiki: "records findings"
+memory.library -> coord: "search before answering" {style.stroke-dash: 3}
+memory.wiki -> coord {style.stroke-dash: 3}
+local -> memory.library: "navigates" {style.stroke-dash: 3}
+local -> coord: "drafts, sorting,\nfirst-pass checks" {style.stroke-dash: 3}
+diana -> release: "approves and publishes"
+
+# Solarized edges and labels (match the site theme)
+(** -> **)[*].style.stroke: "#657b83"
+(** -> **)[*].style.font-color: "#586e75"
