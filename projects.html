@@ -35,11 +35,11 @@
 <!-- Titles and subtitles copied from the PDFs (deterministic-discrete-log/paper/bilinear.pdf, elliptic-interval-sums/paper/elliptic_interval_sums.pdf, paper-t3/paper.tex and frobenius-lean-grh/paper/frobenius_lean_grh.pdf).
      The site has no build step; if a title changes, edit it here, in the other page's "New papers" block and in the project folder lines. -->
 <section class="sec papers" aria-labelledby="new-papers">
-  <div class="rail"><h2 id="new-papers">New papers</h2><p>Release&nbsp;4.0.0, 5&nbsp;December 2026.</p></div>
+  <div class="rail"><h2 id="new-papers">New papers</h2><p>Release&nbsp;4.0.0, 5&nbsp;December 2026 (updated in release&nbsp;4.0.1, 6&nbsp;December 2026).</p></div>
   <ul class="paper-rules">
     <li class="paper">
       <div class="rule" role="group" aria-label="New paper in deterministic-discrete-log, version 3, with its formal verification basis">
-        <h3 class="conclusion"><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.pdf">Deterministic discrete logarithms in every finite field in time <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> and polynomial space</a></h3>
+        <h3 class="conclusion"><a href="https://hexagonmath.org/2612.00587">Deterministic discrete logarithms in every finite field in time <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> and polynomial space</a></h3>
         <ul class="premises" aria-label="Basis, from version 3">
           <li>Version&nbsp;3: unconditional proof and end-to-end formal verification in Lean&nbsp;4 (built above Anthropic&#8217;s Apache-2.0 Lean&nbsp;4 ETH formalization; standard axioms only)</li>
         </ul>
@@ -47,9 +47,10 @@
         <span class="label">deterministic-discrete-log</span>
       </div>
       <p class="paper-status"><span class="st st-proved">unconditional; Lean 4.33.1 verified</span> <span class="st st-assumed">unrefereed</span></p>
-      <p class="paper-by">Diana Sulmone / Jarvis (self-hosted home AI system), 4&#8211;5&nbsp;December 2026. Version&nbsp;3 (release&nbsp;4.0.0).</p>
+      <p class="paper-by">Diana Sulmone / Jarvis (self-hosted home AI system), 4&#8211;5&nbsp;December 2026. Version&nbsp;3 (release&nbsp;4.0.0). Preprint on Hexagon: <a href="https://hexagonmath.org/2612.00587">hexagon:2612.00587</a>.</p>
       <p class="paper-abstract">No longer conditional on Anthropic&#8217;s ETH counting paper. Building above Anthropic&#8217;s Apache-2.0 Lean&nbsp;4 ETH formalization (597 modules), the main theorem (<code>DLP.unconditional_theorem_1_1_time_space</code>) is formally proved end-to-end in Lean&nbsp;4.33.1: 97 Path&nbsp;B Apache-2.0 modules (22,132&nbsp;LOC), 11,192-module closure, strictly standard axioms <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 <code>admit</code>, 0 custom axioms, 0 GPL, standalone cold build verified in 202.5&nbsp;s with <code>-DwarningAsError=true</code>. One uniform deterministic algorithm decides whether <var>h</var>&nbsp;&#8712;&nbsp;&#10216;<var>a</var>&#10217; and returns the least logarithm in every explicitly presented finite field F<sub><var>p</var><sup><var>n</var></sup></sub> in <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> time and polynomial space. Secondary prime-field routes (Mazor&#8211;Pass and OpenAI Appendix&nbsp;D) remain conditional. AI-produced and AI-checked; no human peer review yet.</p>
       <ul class="links">
+        <li><a href="https://hexagonmath.org/2612.00587">Preprint on Hexagon</a> <span class="pages">hexagon:2612.00587</span></li>
         <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.pdf">Paper (PDF)</a></li>
         <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log/code/lean-pathb/">Lean&nbsp;4 proof (<code>lean-pathb</code>)</a></li>
         <li><a href="#deterministic-dlp">Project section</a></li>
@@ -66,8 +67,8 @@
         <span class="label">elliptic-interval-sums</span>
       </div>
       <p class="paper-status"><span class="st st-proved">unconditional paper result</span> <span class="st st-reviewed">unconditional Lean 4.35.0; AI-audited</span> <span class="st st-assumed">unrefereed</span></p>
-      <p class="paper-by">Diana Sulmone / Jarvis (self-hosted home AI system), 5&nbsp;December 2026. Release&nbsp;4.0.0.</p>
-      <p class="paper-abstract">For a fixed integral Weierstrass elliptic curve <var>E</var>: <var>y</var><sup>2</sup>&nbsp;=&nbsp;<var>x</var><sup>3</sup>&nbsp;+&nbsp;<var>Ax</var>&nbsp;+&nbsp;<var>B</var> and short abscissa interval <var>F</var>&nbsp;=&nbsp;<var>F</var><sub><var>p</var>,1</sub>(&#8970;<var>p</var><sup>1/<var>m</var></sup>&#8971;), proves unconditional size, additive-energy, and sumset-coverage estimates on a natural density-one set of reduction primes: inverse-polylogarithmic coverage |<var>mF</var>|/|<var>E</var>(F<sub><var>p</var></sub>)|&nbsp;&#8811;&nbsp;(log&nbsp;<var>p</var>)<sup>&#8722;<var>b</var></sup> (exact critical exponent &#8722;<var>c</var> on the fixed model <var>u</var>&nbsp;=&nbsp;1), exact factorial leading term |<var>mF</var>|&nbsp;=&nbsp;(1&nbsp;+&nbsp;<var>o</var>(1))<var>p</var>/<var>m</var>! with almost all unordered <var>m</var>-multisets unique, a one-extra-summand lower bound, and signed-sum and subset-sum covering lists. Accompanied by a 67-file unconditional end-to-end Lean&nbsp;4.35.0 formalization (<code>EllipticCoverage</code>, Apache-2.0, 0 GPL, 41,803 LOC, 31 checked top-level theorems including 5 zero-hypothesis paper theorems strictly under standard axioms <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 <code>admit</code>, 0 custom axioms, 0 <code>native_decide</code>) closing Theorems&nbsp;1&#8211;3, Corollary&nbsp;11, and the c&nbsp;&gt;&nbsp;1 factorial corollary; Section&nbsp;6 random-list results remain proved in the manuscript. Does not yield an ECDLP algorithm or runtime improvement, nor a guarantee for a single prescribed prime. AI-audited; no human peer review yet.</p>
+      <p class="paper-by">Diana Sulmone / Jarvis (self-hosted home AI system), 5&nbsp;December 2026. Release&nbsp;4.0.0 (Lean&nbsp;4 patch in release&nbsp;4.0.1).</p>
+      <p class="paper-abstract">For a fixed integral Weierstrass elliptic curve <var>E</var>: <var>y</var><sup>2</sup>&nbsp;=&nbsp;<var>x</var><sup>3</sup>&nbsp;+&nbsp;<var>Ax</var>&nbsp;+&nbsp;<var>B</var> and short abscissa interval <var>F</var>&nbsp;=&nbsp;<var>F</var><sub><var>p</var>,1</sub>(&#8970;<var>p</var><sup>1/<var>m</var></sup>&#8971;), proves unconditional size, additive-energy, and sumset-coverage estimates on a natural density-one set of reduction primes: inverse-polylogarithmic coverage |<var>mF</var>|/|<var>E</var>(F<sub><var>p</var></sub>)|&nbsp;&#8811;&nbsp;(log&nbsp;<var>p</var>)<sup>&#8722;<var>b</var></sup> (exact critical exponent &#8722;<var>c</var> on the fixed model <var>u</var>&nbsp;=&nbsp;1), exact factorial leading term |<var>mF</var>|&nbsp;=&nbsp;(1&nbsp;+&nbsp;<var>o</var>(1))<var>p</var>/<var>m</var>! with almost all unordered <var>m</var>-multisets unique, a one-extra-summand lower bound, and signed-sum and subset-sum covering lists. Accompanied by a 67-file unconditional end-to-end Lean&nbsp;4.35.0 formalization (<code>EllipticCoverage</code>, Apache-2.0, 0 GPL, 44,947 LOC, 31 checked top-level theorems including 5 zero-hypothesis paper theorems strictly under standard axioms <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 <code>admit</code>, 0 custom axioms, 0 <code>native_decide</code>) closing Theorems&nbsp;1&#8211;3, Corollary&nbsp;11, and the c&nbsp;&gt;&nbsp;1 factorial corollary; Section&nbsp;6 random-list results remain proved in the manuscript. Does not yield an ECDLP algorithm or runtime improvement, nor a guarantee for a single prescribed prime. AI-audited; no human peer review yet.</p>
       <ul class="links">
         <li><a href="https://github.com/sulmone/ai-research/blob/main/elliptic-interval-sums/paper/elliptic_interval_sums.pdf">Paper (PDF)</a></li>
         <li><a href="https://github.com/sulmone/ai-research/tree/main/elliptic-interval-sums/code/">Lean&nbsp;4 code</a></li>
@@ -330,7 +331,7 @@
     <p class="rail-note topic-note">Answers: how far the published counting engines reach.</p>
   </div>
   <h2 id="deterministic-dlp-h">Deterministic discrete logarithms in every finite field</h2>
-  <p class="folder-line"><code>deterministic-discrete-log</code> in sulmone/ai-research. Version&nbsp;3 (release&nbsp;4.0.0, 4&#8211;5&nbsp;December 2026): &#8220;Deterministic discrete logarithms in every finite field in time 2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup> and polynomial space &#8212; Version&nbsp;3: Unconditional proof and end-to-end formal verification in Lean&nbsp;4&#8221;. Authors: Diana Sulmone / Jarvis (self-hosted home AI system). Earlier versions: version&nbsp;2 (conditional extension to every finite field), version&nbsp;1 (prime fields), the one-sixth paper (5 pages) and revision&nbsp;3 (6 pages), with notes and Lean code.</p>
+  <p class="folder-line"><code>deterministic-discrete-log</code> in sulmone/ai-research. Version&nbsp;3 (release&nbsp;4.0.0, 4&#8211;5&nbsp;December 2026): &#8220;Deterministic discrete logarithms in every finite field in time 2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup> and polynomial space &#8212; Version&nbsp;3: Unconditional proof and end-to-end formal verification in Lean&nbsp;4&#8221;. Preprint on Hexagon: <a href="https://hexagonmath.org/2612.00587">hexagon:2612.00587</a>. Authors: Diana Sulmone / Jarvis (self-hosted home AI system). Earlier versions: version&nbsp;2 (conditional extension to every finite field), version&nbsp;1 (prime fields), the one-sixth paper (5 pages) and revision&nbsp;3 (6 pages), with notes and Lean code.</p>
 
   <p>The package has four parts: the unconditional Lean-verified bilinear algorithm (version&nbsp;3); the earlier factor-base papers; Lean work toward removing the counting premise that ePrint 2026/3020 assumes; and restricted results and barriers.</p>
 
@@ -385,6 +386,7 @@
 
   <ul class="links">
     <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log">README</a></li>
+    <li><a href="https://hexagonmath.org/2612.00587">Preprint on Hexagon</a> <span class="pages">hexagon:2612.00587</span></li>
     <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.pdf">Bilinear paper (PDF)</a></li>
     <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log/code/lean-pathb/">Lean&nbsp;4 proof (<code>lean-pathb</code>)</a></li>
     <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.tex">Bilinear source</a></li>
@@ -404,11 +406,11 @@
   <div class="rail">
     <span class="st st-proved">unconditional paper result</span>
     <span class="st st-reviewed">unconditional Lean 4.35.0; AI-audited</span>
-    <p class="rail-note">Release&nbsp;4.0.0, 5&nbsp;December 2026. AI committee (GPT-6.2 Astra, Gemini&nbsp;4 Carbon, Kimi stand-in) audited the manuscript, all 15 references, and the Lean honesty boundary. Zero human peer review yet.</p>
+    <p class="rail-note">Release&nbsp;4.0.0, 5&nbsp;December 2026 (Lean&nbsp;4 patch in release&nbsp;4.0.1, 6&nbsp;December 2026). AI committee (GPT-6.2 Astra, Gemini&nbsp;4 Carbon, Kimi stand-in) audited the manuscript, all 15 references, and the Lean honesty boundary. Zero human peer review yet.</p>
     <p class="rail-note topic-note">Unconditional additive combinatorics of short elliptic-curve intervals.</p>
   </div>
   <h2 id="elliptic-interval-sums-h">Factorial coverage and additive energy of short elliptic-curve intervals across primes of reduction</h2>
-  <p class="folder-line"><code>elliptic-interval-sums</code> in sulmone/ai-research. Release&nbsp;4.0.0, 5&nbsp;December 2026. Authors: Diana Sulmone / Jarvis (self-hosted home AI system).</p>
+  <p class="folder-line"><code>elliptic-interval-sums</code> in sulmone/ai-research. Release&nbsp;4.0.0, 5&nbsp;December 2026 (updated in release&nbsp;4.0.1, 6&nbsp;December 2026). Authors: Diana Sulmone / Jarvis (self-hosted home AI system).</p>
 
   <p>Proves unconditional size, additive-energy, and sumset-coverage estimates on a natural density-one set of reduction primes for a fixed integral Weierstrass elliptic curve <var>E</var>: <var>y</var><sup>2</sup>&nbsp;=&nbsp;<var>x</var><sup>3</sup>&nbsp;+&nbsp;<var>Ax</var>&nbsp;+&nbsp;<var>B</var> and short abscissa interval <var>F</var>&nbsp;=&nbsp;<var>F</var><sub><var>p</var>,1</sub>(&#8970;<var>p</var><sup>1/<var>m</var></sup>&#8971;).</p>
 
@@ -424,7 +426,7 @@
 
   <div class="checked">
     <h3>Formalization status (unconditional end-to-end Lean 4.35.0)</h3>
-    <p>Accompanied by a 67-file unconditional end-to-end Lean&nbsp;4.35.0 formalization (<code>EllipticCoverage</code>, Apache-2.0, 0 GPL, 41,803 LOC, 31 checked top-level theorems including 5 zero-hypothesis paper theorems in <code>EllipticCoverage.Unconditional</code> strictly using <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 <code>admit</code>, 0 custom axioms, 0 <code>native_decide</code>). It proves Theorems&nbsp;1, 2, and 3, Corollary&nbsp;11, and the c&nbsp;&gt;&nbsp;1 factorial corollary unconditionally end-to-end via an elementary Mazur-free good-reduction 2-primary torsion proof and cubefree Burgess variance; Section&nbsp;6 random-list results remain proved in the manuscript.</p>
+    <p>Accompanied by a 67-file unconditional end-to-end Lean&nbsp;4.35.0 formalization (<code>EllipticCoverage</code>, Apache-2.0, 0 GPL, 44,947 LOC, 31 checked top-level theorems including 5 zero-hypothesis paper theorems in <code>EllipticCoverage.Unconditional</code> strictly using <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 <code>admit</code>, 0 custom axioms, 0 <code>native_decide</code>). It proves Theorems&nbsp;1, 2, and 3, Corollary&nbsp;11, and the c&nbsp;&gt;&nbsp;1 factorial corollary unconditionally end-to-end via an elementary Mazur-free good-reduction 2-primary torsion proof and cubefree Burgess variance; Section&nbsp;6 random-list results remain proved in the manuscript.</p>
   </div>
 
   <div class="checked">
@@ -977,8 +979,8 @@
 
 <footer class="foot">
   <p>Code and papers: <a href="https://github.com/sulmone/ai-research">sulmone/ai-research</a> (Apache License&nbsp;2.0) and <a href="https://github.com/sulmone/ai-research-gpl">sulmone/ai-research-gpl</a> (GNU GPL v3.0; vendored files keep their upstream licences and notices). The content of this site, including its figures, is under the Apache License&nbsp;2.0.</p>
-  <p>Cite as: <a href="https://doi.org/10.5281/zenodo.24670213">doi:10.5281/zenodo.24670213</a> (Zenodo archive of the repository; this DOI always resolves to the latest release). The factoring paper is also on Hexagon as <a href="https://hexagonmath.org/2611.01427">hexagon:2611.01427</a>.</p>
-  <p>The status shown here reflects the release. The repositories are the source of truth. Last updated 2026-12-05 (UTC).</p>
+  <p>Cite as: <a href="https://doi.org/10.5281/zenodo.24670213">doi:10.5281/zenodo.24670213</a> (Zenodo archive of the repository; this DOI always resolves to the latest release). The factoring paper is also on Hexagon as <a href="https://hexagonmath.org/2611.01427">hexagon:2611.01427</a> and the deterministic discrete-log paper as <a href="https://hexagonmath.org/2612.00587">hexagon:2612.00587</a>.</p>
+  <p>The status shown here reflects the release. The repositories are the source of truth. Last updated 2026-12-06 (UTC).</p>
 </footer>
 
 </div>
