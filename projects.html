@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects: research notes by Diana Sulmone</title>
-<meta name="description" content="Nine projects across two repositories on conditional discrete-logarithm algorithms, model-relative barriers, a paper-proved factoring bound using grh-lean, Lean consequences of GRH, a sharp Miller cutoff and independent Lean kernel checks: status, assumptions, limits, and links to papers and code.">
+<meta name="description" content="Eleven projects across two repositories (nine in sulmone/ai-research and two in sulmone/ai-research-gpl) on unconditional and conditional discrete-logarithm algorithms, elliptic-curve interval sums, model-relative barriers, a paper-proved factoring bound using grh-lean, Lean consequences of GRH, a sharp Miller cutoff, independent Lean kernel checks, and Frobenius commentary on Dirichlet GRH: status, assumptions, limits, and links to papers and code.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fdf6e3">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -32,11 +32,49 @@
 <main id="main">
 
 <!-- ============ new papers ============ -->
-<!-- Titles and subtitles copied from the two PDFs (paper-t3/paper.tex and deterministic-discrete-log/paper/bilinear.tex).
+<!-- Titles and subtitles copied from the PDFs (deterministic-discrete-log/paper/bilinear.pdf, elliptic-interval-sums/paper/elliptic_interval_sums.pdf, paper-t3/paper.tex and frobenius-lean-grh/paper/frobenius_lean_grh.pdf).
      The site has no build step; if a title changes, edit it here, in the other page's "New papers" block and in the project folder lines. -->
 <section class="sec papers" aria-labelledby="new-papers">
-  <div class="rail"><h2 id="new-papers">New papers</h2><p>29&nbsp;November 2026.</p></div>
+  <div class="rail"><h2 id="new-papers">New papers</h2><p>Release&nbsp;4.0.0, 5&nbsp;December 2026.</p></div>
   <ul class="paper-rules">
+    <li class="paper">
+      <div class="rule" role="group" aria-label="New paper in deterministic-discrete-log, version 3, with its formal verification basis">
+        <h3 class="conclusion"><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.pdf">Deterministic discrete logarithms in every finite field in time <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> and polynomial space</a></h3>
+        <ul class="premises" aria-label="Basis, from version 3">
+          <li>Version&nbsp;3: unconditional proof and end-to-end formal verification in Lean&nbsp;4 (built above Anthropic&#8217;s Apache-2.0 Lean&nbsp;4 ETH formalization; standard axioms only)</li>
+        </ul>
+        <div class="bar" aria-hidden="true"></div>
+        <span class="label">deterministic-discrete-log</span>
+      </div>
+      <p class="paper-status"><span class="st st-proved">unconditional; Lean 4.33.1 verified</span> <span class="st st-assumed">unrefereed</span></p>
+      <p class="paper-by">Diana Sulmone / Jarvis (self-hosted home AI system), 4&#8211;5&nbsp;December 2026. Version&nbsp;3 (release&nbsp;4.0.0).</p>
+      <p class="paper-abstract">No longer conditional on Anthropic&#8217;s ETH counting paper. Building above Anthropic&#8217;s Apache-2.0 Lean&nbsp;4 ETH formalization (597 modules), the main theorem (<code>DLP.unconditional_theorem_1_1_time_space</code>) is formally proved end-to-end in Lean&nbsp;4.33.1: 97 Path&nbsp;B Apache-2.0 modules (22,132&nbsp;LOC), 11,192-module closure, strictly standard axioms <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 <code>admit</code>, 0 custom axioms, 0 GPL, standalone cold build verified in 202.5&nbsp;s with <code>-DwarningAsError=true</code>. One uniform deterministic algorithm decides whether <var>h</var>&nbsp;&#8712;&nbsp;&#10216;<var>a</var>&#10217; and returns the least logarithm in every explicitly presented finite field F<sub><var>p</var><sup><var>n</var></sup></sub> in <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> time and polynomial space. Secondary prime-field routes (Mazor&#8211;Pass and OpenAI Appendix&nbsp;D) remain conditional. AI-produced and AI-checked; no human peer review yet.</p>
+      <ul class="links">
+        <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.pdf">Paper (PDF)</a></li>
+        <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log/code/lean-pathb/">Lean&nbsp;4 proof (<code>lean-pathb</code>)</a></li>
+        <li><a href="#deterministic-dlp">Project section</a></li>
+        <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log">Project folder</a></li>
+      </ul>
+    </li>
+    <li class="paper">
+      <div class="rule" role="group" aria-label="New paper in elliptic-interval-sums, with its basis">
+        <h3 class="conclusion"><a href="https://github.com/sulmone/ai-research/blob/main/elliptic-interval-sums/paper/elliptic_interval_sums.pdf">Factorial coverage and additive energy of short elliptic-curve intervals across primes of reduction</a></h3>
+        <ul class="premises" aria-label="Basis">
+          <li>unconditional on a natural density-one set of reduction primes (no GRH, no counting engine)</li>
+        </ul>
+        <div class="bar" aria-hidden="true"></div>
+        <span class="label">elliptic-interval-sums</span>
+      </div>
+      <p class="paper-status"><span class="st st-proved">unconditional paper result</span> <span class="st st-reviewed">partial Lean 4.35.0; AI-audited</span> <span class="st st-assumed">unrefereed</span></p>
+      <p class="paper-by">Diana Sulmone / Jarvis (self-hosted home AI system), 5&nbsp;December 2026. Release&nbsp;4.0.0.</p>
+      <p class="paper-abstract">For a fixed integral Weierstrass elliptic curve <var>E</var>: <var>y</var><sup>2</sup>&nbsp;=&nbsp;<var>x</var><sup>3</sup>&nbsp;+&nbsp;<var>Ax</var>&nbsp;+&nbsp;<var>B</var> and short abscissa interval <var>F</var>&nbsp;=&nbsp;<var>F</var><sub><var>p</var>,1</sub>(&#8970;<var>p</var><sup>1/<var>m</var></sup>&#8971;), proves unconditional size, additive-energy, and sumset-coverage estimates on a natural density-one set of reduction primes: inverse-polylogarithmic coverage |<var>mF</var>|/|<var>E</var>(F<sub><var>p</var></sub>)|&nbsp;&#8811;&nbsp;(log&nbsp;<var>p</var>)<sup>&#8722;<var>b</var></sup> (exact critical exponent &#8722;<var>c</var> on the fixed model <var>u</var>&nbsp;=&nbsp;1), exact factorial leading term |<var>mF</var>|&nbsp;=&nbsp;(1&nbsp;+&nbsp;<var>o</var>(1))<var>p</var>/<var>m</var>! with almost all unordered <var>m</var>-multisets unique, a one-extra-summand lower bound, and signed-sum and subset-sum covering lists. Accompanied by a 35-file Lean&nbsp;4.35.0 partial formalization (<code>EllipticCoverage</code>, Apache-2.0, 26 checked top-level theorems, standard axioms only); four per-prime and block discharge steps remain open in Lean and rest on the manuscript proofs. Does not yield an ECDLP algorithm or runtime improvement, nor a guarantee for a single prescribed prime. AI-audited; no human peer review yet.</p>
+      <ul class="links">
+        <li><a href="https://github.com/sulmone/ai-research/blob/main/elliptic-interval-sums/paper/elliptic_interval_sums.pdf">Paper (PDF)</a></li>
+        <li><a href="https://github.com/sulmone/ai-research/tree/main/elliptic-interval-sums/code/">Lean&nbsp;4 code</a></li>
+        <li><a href="#elliptic-interval-sums">Project section</a></li>
+        <li><a href="https://github.com/sulmone/ai-research/tree/main/elliptic-interval-sums">Project folder</a></li>
+      </ul>
+    </li>
     <li class="paper">
       <div class="rule" role="group" aria-label="New paper in rigorous-factoring, with its premises">
         <h3 class="conclusion"><a href="https://hexagonmath.org/2611.01427">Factoring every integer <var>N</var>&nbsp;&#8805;&nbsp;2 in expected randomized bit time <span class="m">L<sub><var>N</var></sub>[1/3,&nbsp;1.9431417]</span></a></h3>
@@ -57,21 +95,22 @@
       </ul>
     </li>
     <li class="paper">
-      <div class="rule" role="group" aria-label="New paper in deterministic-discrete-log, with its premises">
-        <h3 class="conclusion"><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.pdf">Deterministic discrete logarithms in every finite field in time <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> and polynomial space</a></h3>
-        <ul class="premises" aria-label="Premises, from the paper&#8217;s subtitle">
-          <li>assuming the counting theorems of Anthropic&#8217;s refutation of the Exponential Time Hypothesis</li>
+      <div class="rule" role="group" aria-label="New commentary paper in frobenius-lean-grh, with its scope">
+        <h3 class="conclusion"><a href="https://github.com/sulmone/ai-research/blob/main/frobenius-lean-grh/paper/frobenius_lean_grh.pdf">Local Frobenius and the Search for a Global Operator in the Lean Proof of Dirichlet GRH</a></h3>
+        <ul class="premises" aria-label="Scope">
+          <li>Commentary preprint and Apache-2.0 Lean&nbsp;4.35.0 companion library (<code>F1</code>, 7&nbsp;files, 28&nbsp;checked declarations, standard axioms only); proves no new theorem of the first rank</li>
         </ul>
         <div class="bar" aria-hidden="true"></div>
-        <span class="label">deterministic-discrete-log</span>
+        <span class="label">frobenius-lean-grh</span>
       </div>
-      <p class="paper-status"><span class="st st-proved">conditional paper result</span> <span class="st st-assumed">unrefereed</span></p>
-      <p class="paper-by">Diana Sulmone and Astra (GPT-6.2 Astra), 29&nbsp;November 2026.</p>
-      <p class="paper-abstract">For a finite field F<sub><var>p</var><sup><var>n</var></sup></sub> given by an irreducible polynomial of degree <var>n</var> over F<sub><var>p</var></sub>, with <var>b</var>&nbsp;=&nbsp;&#8968;log<sub>2</sub>&nbsp;<var>p</var><sup><var>n</var></sup>&#8969;, and units <var>a</var>, <var>h</var>, a uniform deterministic algorithm decides whether <var>h</var>&nbsp;&#8712;&nbsp;&#10216;<var>a</var>&#10217; and, if so, returns the least nonnegative <var>x</var> with <var>a</var><sup><var>x</var></sup>&nbsp;=&nbsp;<var>h</var>, in <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> time and polynomial space. One machine serves every <var>p</var> and <var>n</var>, including characteristic two and growing degree, without factoring <var>p</var><sup><var>n</var></sup>&#8722;1. The premises are those of version&nbsp;1; prime fields are the case <var>n</var>&nbsp;=&nbsp;1. Version&nbsp;2 (release&nbsp;3.0.0). Conditional; AI-produced and AI-checked; no human referee.</p>
+      <p class="paper-status"><span class="st st-reviewed">2/2 AI committee review; Lean 4.35.0 companion</span> <span class="st st-assumed">unrefereed</span></p>
+      <p class="paper-by">Diana Sulmone / Jarvis (self-hosted home AI system), 5&nbsp;December 2026. Release&nbsp;4.0.0 (47&nbsp;pages).</p>
+      <p class="paper-abstract">Examines how far the Stepanov&#8211;Bombieri finite-field Frobenius analogy extends to the Lean proof of GRH for Dirichlet L-functions. At inert primes, Frobenius determines the partner in the local jet estimate (reproved from a <var>p</var>-curvature identity, with a Carlitz-factorial mirror in genus&nbsp;0 and a genus-1 computation with bounded defect). Globally, we found no single endomorphism that accounts for the chain of theta lifts or the place-indexed regular family of twists, though global Frobenii enter via Chebotarev&#8217;s theorem and class field theory. Accompanied by a standalone Apache-2.0 Lean&nbsp;4.35.0 companion library (<code>F1</code>, 7&nbsp;files, 28&nbsp;checked declarations strictly using <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 GPL) that machine-checks trivial-family non-regularity and a finite-sum slope inequality. Commentary preprint; proves no new theorem of the first rank; 2/2 AI committee review (<code>ACCEPT WITH CONDITIONS</code>, all conditions applied); no human peer review.</p>
       <ul class="links">
-        <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.pdf">Paper (PDF)</a> <span class="pages">15 pages</span></li>
-        <li><a href="#deterministic-dlp">Project section</a></li>
-        <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log/review/bilinear">Review folder</a></li>
+        <li><a href="https://github.com/sulmone/ai-research/blob/main/frobenius-lean-grh/paper/frobenius_lean_grh.pdf">Paper (PDF)</a> <span class="pages">47 pages</span></li>
+        <li><a href="https://github.com/sulmone/ai-research/blob/main/frobenius-lean-grh/code/README.md">Lean&nbsp;4 code (<code>F1</code>)</a></li>
+        <li><a href="#frobenius-lean-grh">Project section</a></li>
+        <li><a href="https://github.com/sulmone/ai-research/tree/main/frobenius-lean-grh">Project folder</a></li>
       </ul>
     </li>
   </ul>
@@ -80,7 +119,7 @@
 
 <section class="hero hero-plain" aria-labelledby="title">
   <h1 id="title">Projects</h1>
-  <p class="lede">Seven projects are in <a href="https://github.com/sulmone/ai-research">sulmone/ai-research</a>, and two more, which build on GPL-3.0 sources, are in <a href="https://github.com/sulmone/ai-research-gpl">sulmone/ai-research-gpl</a>. Each entry gives what the project assumes, what it shows, what is new and what is not, and what is not established.</p>
+  <p class="lede">Nine projects are in <a href="https://github.com/sulmone/ai-research">sulmone/ai-research</a>, and two more, which build on GPL-3.0 sources, are in <a href="https://github.com/sulmone/ai-research-gpl">sulmone/ai-research-gpl</a> (eleven projects in total). Each entry gives what it assumes, what it shows, what is new and what is not, and what is not established.</p>
   <p class="byline">Status as of the release. The README of each project is the source of truth.</p>
 </section>
 
@@ -91,7 +130,8 @@
     <ul>
       <li><a href="#every-curve">Discrete logarithms on every elliptic curve and cofactor</a> <span class="st st-reviewed">reviewed</span></li>
       <li><a href="#barriers">Barriers to a better subexponential ECDLP exponent</a> <span class="st st-reviewed">reviewed</span></li>
-      <li><a href="#deterministic-dlp">Deterministic discrete logarithms in every finite field</a> <span class="st st-proved">conditional paper result</span></li>
+      <li><a href="#deterministic-dlp">Deterministic discrete logarithms in every finite field</a> <span class="st st-proved">unconditional; Lean 4.33.1 verified</span></li>
+      <li><a href="#elliptic-interval-sums">Factorial coverage and additive energy of short elliptic-curve intervals</a> <span class="st st-proved">unconditional paper result</span> <span class="st st-reviewed">partial Lean 4.35.0</span></li>
     </ul>
   </div>
   <div class="toc-group">
@@ -108,6 +148,10 @@
     <ul>
       <li><a href="#tilttheory">One <code>have</code> that pushes lean4lean past a 32&nbsp;GiB cap</a> <span class="st st-reviewed">reviewed</span></li>
       <li><a href="#replays">Independent Lean replays</a> <span class="st st-reviewed">checked by AI systems</span></li>
+    </ul>
+    <h3>Commentary on the Lean GRH proof</h3>
+    <ul>
+      <li><a href="#frobenius-lean-grh">Local Frobenius and the Search for a Global Operator in the Lean Proof of Dirichlet GRH</a> <span class="st st-reviewed">2/2 AI committee review; Lean 4.35.0</span> <span class="st st-assumed">unrefereed</span></li>
     </ul>
   </div>
 </nav>
@@ -278,38 +322,44 @@
 </article>
 
 <!-- ============ deterministic-discrete-log ============ -->
-<!-- Sourced from ai-research/deterministic-discrete-log (README, AUTHORS, CHECKS, NOVELTY, review/bilinear). -->
+<!-- Sourced from ai-research/deterministic-discrete-log (README, AUTHORS, CHECKS, NOVELTY, review/bilinear, code/lean-pathb). -->
 <article class="project" id="deterministic-dlp" aria-labelledby="deterministic-dlp-h">
   <div class="rail">
-    <span class="st st-proved">conditional paper result</span>
-    <p class="rail-note">The earlier committees accepted the D.1 result and the Anthropic time transfer. A subsequent audit addressed polynomial space and uniformity, and a fresh replay confirmed it, with its key inequalities checked in Lean. No human peer review and no end-to-end Lean proof.</p>
+    <span class="st st-proved">unconditional; Lean 4.33.1 verified</span>
+    <p class="rail-note">Version&nbsp;3 (4&#8211;5&nbsp;December 2026, release&nbsp;4.0.0): formally proved end-to-end in Lean&nbsp;4.33.1 above Anthropic&#8217;s Apache-2.0 ETH formalization (97 Path&nbsp;B modules, 22,132&nbsp;LOC; 11,192-module closure; standard axioms only; 0 <code>sorry</code>; 0 GPL). Secondary prime-field routes remain conditional. No human peer review yet.</p>
     <p class="rail-note topic-note">Answers: how far the published counting engines reach.</p>
   </div>
   <h2 id="deterministic-dlp-h">Deterministic discrete logarithms in every finite field</h2>
-  <p class="folder-line"><code>deterministic-discrete-log</code> in sulmone/ai-research. New paper, version&nbsp;2 (release&nbsp;3.0.0): &#8220;Deterministic discrete logarithms in every finite field in time 2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup> and polynomial space, assuming the counting theorems of Anthropic&#8217;s refutation of the Exponential Time Hypothesis&#8221; (15 pages). Version&nbsp;1 covered prime fields. Earlier papers: the one-sixth paper (5 pages) and &#8220;Short integer factors and coefficient digits in deterministic prime-field discrete logarithms&#8221; (revision&nbsp;3, 6 pages), with notes and Lean code.</p>
+  <p class="folder-line"><code>deterministic-discrete-log</code> in sulmone/ai-research. Version&nbsp;3 (release&nbsp;4.0.0, 4&#8211;5&nbsp;December 2026): &#8220;Deterministic discrete logarithms in every finite field in time 2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup> and polynomial space &#8212; Version&nbsp;3: Unconditional proof and end-to-end formal verification in Lean&nbsp;4&#8221;. Authors: Diana Sulmone / Jarvis (self-hosted home AI system). Earlier versions: version&nbsp;2 (conditional extension to every finite field), version&nbsp;1 (prime fields), the one-sixth paper (5 pages) and revision&nbsp;3 (6 pages), with notes and Lean code.</p>
 
-  <p>The package has four parts: the new bilinear algorithm; the earlier factor-base papers; Lean work toward removing the counting premise that ePrint 2026/3020 assumes; and restricted results and barriers.</p>
+  <p>The package has four parts: the unconditional Lean-verified bilinear algorithm (version&nbsp;3); the earlier factor-base papers; Lean work toward removing the counting premise that ePrint 2026/3020 assumes; and restricted results and barriers.</p>
 
-  <h3 class="part">1. The bilinear algorithm</h3>
-  <div class="rule" role="group" aria-label="The bilinear finite-field algorithm and its premises">
-    <ul class="premises" aria-label="Premises">
-      <li>These parts of Anthropic&#8217;s &#8220;A 2<sup>o(n)</sup> time algorithm for 3-SAT&#8221; are correct as printed: Lemma&nbsp;8, Theorems&nbsp;A and&nbsp;B, the merged-entry formula (Eq.&nbsp;(26)), the clique decomposition and pair-load relations (Eqs.&nbsp;(34)&#8211;(35)) and the explicit piece definitions of Appendix&nbsp;B (Eqs.&nbsp;(53)&#8211;(55)), with Definitions&nbsp;2, 3 and&nbsp;7 <span class="st st-assumed">assumed</span></li>
-      <li>The parsimonious multiplier of Liu, Zhang and Ren, Lemma&nbsp;2.3 <span class="st st-proved">proved in that paper, no extra premise</span></li>
+  <h3 class="part">1. The bilinear algorithm (Version&nbsp;3: unconditional and Lean 4.33.1 verified)</h3>
+  <div class="rule" role="group" aria-label="The unconditional bilinear finite-field algorithm and its formal verification basis">
+    <ul class="premises" aria-label="Formal verification basis">
+      <li>Anthropic&#8217;s Apache-2.0 Lean&nbsp;4 ETH formalization (597 modules, standard axioms only) <span class="st st-proved">proved in Lean 4.33.1</span></li>
+      <li>Path&nbsp;B Apache-2.0 formalization (97 modules, 22,132&nbsp;LOC; 11,192-module closure; standalone cold build verified in 202.5&nbsp;s with <code>-DwarningAsError=true</code>; 0 <code>sorry</code>, 0 <code>admit</code>, 0 custom axioms, 0 GPL) <span class="st st-proved">proved in Lean 4.33.1</span></li>
     </ul>
     <div class="bar" aria-hidden="true"></div>
-    <span class="label">bilinear paper</span>
-    <p class="conclusion">For any prime <var>p</var>, any irreducible polynomial <var>f</var> of degree <var>n</var> over F<sub><var>p</var></sub>, with <var>b</var>&nbsp;=&nbsp;&#8968;log<sub>2</sub>&nbsp;<var>p</var><sup><var>n</var></sup>&#8969;, and any units <var>a</var>, <var>h</var> of F<sub><var>p</var></sub>[<var>T</var>]/(<var>f</var>), one uniform deterministic algorithm decides whether <var>h</var>&nbsp;&#8712;&nbsp;&#10216;<var>a</var>&#10217; and, if so, returns the least nonnegative <var>x</var> with <var>a</var><sup><var>x</var></sup>&nbsp;=&nbsp;<var>h</var>. It uses <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> bit operations and polynomial working space, including all preparation for that input, uniformly in <var>p</var> and <var>n</var>. Prime fields are the case <var>n</var>&nbsp;=&nbsp;1.</p>
-    <p class="caveat">Conditional paper result for one input. The premises are unchanged from version&nbsp;1. Subgroup membership alone already follows at this time bound from deterministic factoring; the new part is the least logarithm, and polynomial space. Polynomial space and uniformity rest on two independent AI audits, with their key inequalities checked in Lean; both are paper arguments. No human peer review and no Lean proof of the full composition. The ETH refutation has several claimed proofs (OpenAI, Anthropic, Mazor&#8211;Pass), none refereed; we know of no second-party check of the quantitative rate in Anthropic&#8217;s Theorems&nbsp;A and&nbsp;B that we use.</p>
+    <span class="label">DLP.unconditional_theorem_1_1_time_space</span>
+    <p class="conclusion">Unconditionally, for any prime <var>p</var>, any irreducible polynomial <var>f</var> of degree <var>n</var> over F<sub><var>p</var></sub>, with <var>b</var>&nbsp;=&nbsp;&#8968;log<sub>2</sub>&nbsp;<var>p</var><sup><var>n</var></sup>&#8969;, and any units <var>a</var>, <var>h</var> of F<sub><var>p</var></sub>[<var>T</var>]/(<var>f</var>), one uniform deterministic algorithm decides whether <var>h</var>&nbsp;&#8712;&nbsp;&#10216;<var>a</var>&#10217; and, if so, returns the least nonnegative <var>x</var> with <var>a</var><sup><var>x</var></sup>&nbsp;=&nbsp;<var>h</var>. It uses <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;<var>b</var>)</sup></span> bit operations and polynomial working space, including all preparation for that input, uniformly in <var>p</var> and <var>n</var>. Prime fields are the case <var>n</var>&nbsp;=&nbsp;1.</p>
+    <p class="caveat">No longer conditional on Anthropic&#8217;s ETH counting paper: the main theorem is formally proved end-to-end in Lean&nbsp;4.33.1 with strictly standard axioms <code>[propext, Classical.choice, Quot.sound]</code>. Subgroup membership alone already follows at this time bound from deterministic factoring; the new part is the least logarithm and polynomial space. Secondary prime-field routes (Mazor&#8211;Pass and OpenAI Appendix&nbsp;D) remain conditional. No human peer review yet.</p>
   </div>
   <p>For each exponent <var>i</var>, the sum of <var>h</var><sup><var>j</var></sup><var>a</var><sup>&#8722;<var>ij</var></sup> over 0&nbsp;&#8804;&nbsp;<var>j</var>&nbsp;&lt;&nbsp;<var>p</var><sup><var>n</var></sup>&#8722;1 is nonzero exactly when <var>a</var><sup><var>i</var></sup>&nbsp;=&nbsp;<var>h</var>. This classical identity is due to Wells (1984) and Meletiou (1993), who already states it over GF(<var>p</var>,&nbsp;<var>k</var>). Summed over a set of exponents, it counts the solutions in that set, but only modulo <var>p</var>. Two new lemmas make that enough. Doubling isolation: the first of the prefixes [0,&nbsp;1), [0,&nbsp;2), [0,&nbsp;4), &#8230; that contains a solution contains exactly one, so bisection inside it gives the least logarithm without the order or a factorization. Carry-safe packing: field weights are canonical lifts evaluated at an explicit radix, so each exact integer count decodes to the unreduced field polynomial. Each count is one contraction of a network with <var>O</var>(<var>b</var>) bit wires whose only product of two unknown words is the integer <var>ij</var>.</p>
-  <p>Anthropic&#8217;s clique theorem prices these counts at the stated rate. The paper leaves one constant unstated, so a fixed schedule with chunks of logarithmic width gives a single machine that never needs it and keeps the space polynomial; two independent AI audits support that part. For prime fields, Mazor and Pass&#8217;s elementary method gives a second uniform route in <span class="m">2<sup>O(<var>b</var>(log&#8239;log&#8239;<var>b</var>)<sup>2</sup>/&#8730;log&#8239;<var>b</var>)</sup></span> time. The first version of the result used OpenAI&#8217;s Theorem&nbsp;D.1, which only OpenAI has proved.</p>
+  <p>In Version&nbsp;3, building directly above Anthropic&#8217;s Apache-2.0 Lean&nbsp;4 ETH formalization (597 modules) discharges the counting-engine dependency inside Lean&nbsp;4.33.1 and formalizes the full reduction, polynomial-space chunk schedule, and uniformity end-to-end in <code>code/lean-pathb/</code>. Secondary prime-field routes &#8212; Mazor and Pass&#8217;s elementary method giving <span class="m">2<sup>O(<var>b</var>(log&#8239;log&#8239;<var>b</var>)<sup>2</sup>/&#8730;log&#8239;<var>b</var>)</sup></span> time, and the OpenAI Appendix&nbsp;D / Theorem&nbsp;D.1 route &#8212; remain conditional paper arguments.</p>
+
+  <div class="checked">
+    <h3>How Version&nbsp;3 was verified in Lean&nbsp;4.33.1</h3>
+    <p>The Path&nbsp;B development (<code>code/lean-pathb/</code>) builds directly above Anthropic&#8217;s Apache-2.0 Lean&nbsp;4 ETH formalization (597 modules) and proves <code>DLP.unconditional_theorem_1_1_time_space</code> end-to-end across 97 Path&nbsp;B Apache-2.0 modules (22,132&nbsp;LOC) in an 11,192-module closure. Axiom checks report strictly the three standard axioms <code>[propext, Classical.choice, Quot.sound]</code>, with 0 <code>sorry</code>, 0 <code>admit</code>, 0 custom axioms, and 0 GPL code. A standalone cold build was verified in 202.5&nbsp;s with <code>-DwarningAsError=true</code>.</p>
+  </div>
+
   <div class="limits">
     <h3>What these bounds mean</h3>
-    <p>The exponents are asymptotic upper bounds with unspecified constants. The uniform algorithm uses exhaustive search unless its network has at least 2<sup>1800</sup> ports. These asymptotic bounds establish no speed-up at a concrete key size. For prime fields the bound improves, under a different premise, the <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;log&#8239;<var>b</var>)</sup></span> time of ePrint 2026/3020, which assumes OpenAI&#8217;s construction and treats prime fields and prime-order curves over prime fields only. For fixed degree it improves Christopher D. Long&#8217;s transfer to extension fields (27&nbsp;November 2026), which takes the same <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;log&#8239;<var>b</var>)</sup></span> time under OpenAI&#8217;s construction and does not cover growing degree. In small characteristic, randomized and heuristic algorithms (Kleinjung&#8211;Wesolowski and others) are much faster; the result is new there only as a deterministic bound. Given pairing data with <var>e</var>(<var>P</var>,&nbsp;<var>Y</var>)&nbsp;&#8800;&nbsp;1, the theorem applies to curves of small embedding degree; an independent AI audit rated that composition correct under its stated hypotheses. We give no deterministic setup from bare curve inputs.</p>
+    <p>The exponents are asymptotic upper bounds with unspecified constants. The uniform algorithm uses exhaustive search unless its network has at least 2<sup>1800</sup> ports. These asymptotic bounds establish no speed-up at a concrete key size. For prime fields the bound improves, unconditionally in Version&nbsp;3, the conditional <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;log&#8239;<var>b</var>)</sup></span> time of ePrint 2026/3020, which assumes OpenAI&#8217;s construction and treats prime fields and prime-order curves over prime fields only. For fixed degree it improves Christopher D. Long&#8217;s transfer to extension fields (27&nbsp;November 2026), which takes the same <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;log&#8239;<var>b</var>)</sup></span> time under OpenAI&#8217;s construction and does not cover growing degree. In small characteristic, randomized and heuristic algorithms (Kleinjung&#8211;Wesolowski and others) are much faster; the result is new there only as a deterministic bound. Given pairing data with <var>e</var>(<var>P</var>,&nbsp;<var>Y</var>)&nbsp;&#8800;&nbsp;1, the theorem applies to curves of small embedding degree; an independent AI audit rated that composition correct under its stated hypotheses. We give no deterministic setup from bare curve inputs.</p>
   </div>
 
   <h3 class="part">2. Earlier papers <span class="st st-reviewed">superseded in time bound, still valid</span></h3>
-  <p>The one-sixth paper gave <span class="m">2<sup>O(<var>b</var>/(log&#8239;<var>b</var>)<sup>1/6</sup>)</sup></span> deterministic time and polynomial space, and revision&nbsp;3 gave <span class="m">2<sup>O(<var>b</var>/(log&#8239;<var>b</var>)<sup>1/8</sup>)</sup></span>. Both assume the explicit construction of OpenAI and Long, the contraction bounds of Liu, Zhang and Ren, and Dirichlet GRH or a machine-checked seven-eighths zero-free strip for factor coverage. Their arguments remain valid under those hypotheses. The bilinear paper supersedes their time bounds with fewer hypotheses.</p>
+  <p>The one-sixth paper gave <span class="m">2<sup>O(<var>b</var>/(log&#8239;<var>b</var>)<sup>1/6</sup>)</sup></span> deterministic time and polynomial space, and revision&nbsp;3 gave <span class="m">2<sup>O(<var>b</var>/(log&#8239;<var>b</var>)<sup>1/8</sup>)</sup></span>. Both assume the explicit construction of OpenAI and Long, the contraction bounds of Liu, Zhang and Ren, and Dirichlet GRH or a machine-checked seven-eighths zero-free strip for factor coverage. Their arguments remain valid under those hypotheses. The bilinear paper supersedes their time bounds with no unproved hypotheses.</p>
 
   <h3 class="part">3. Toward removing the counting premise <span class="st st-soon">work in progress</span></h3>
   <p>The published theorem of Liu, Zhang and Ren takes two assumptions, <code>Closed</code> and <code>OneStep</code>. A conditional Lean replay recovers their <span class="m">2<sup>O(<var>b</var>/&#8730;log&#8239;log&#8239;<var>b</var>)</sup></span> time. <strong>The general <code>Closed</code> and <code>OneStep</code> proofs remain open in this formalization.</strong> The bilinear result does not use this premise.</p>
@@ -325,25 +375,79 @@
   <div class="limits">
     <h3>What is not established</h3>
     <ul>
-      <li>No human referee has reviewed the package. The time and space bounds are paper arguments with finite checks; no Lean proof covers the network sizes, the counting engines or the full composition.</li>
-      <li>The bilinear result is only as sound as Anthropic&#8217;s Lemma&nbsp;8, Theorems&nbsp;A and&nbsp;B, Eq.&nbsp;(26), Eqs.&nbsp;(34)&#8211;(35) and the piece definitions of Appendix&nbsp;B. Polynomial space and uniformity rest on two independent AI audits, with their key inequalities checked in Lean; both are paper arguments conditional on the same theorems.</li>
-      <li>The priority search covers public archives through 29 November 2026 and has stated limits. Membership alone is not new at this time bound. The Mazor&#8211;Pass route is established for prime fields only.</li>
+      <li>No human peer review yet. A Lean kernel check verifies that the stated theorem follows from the standard axioms, not that a human referee has audited the formal definitions and paper exposition.</li>
+      <li>Secondary prime-field routes (Mazor&#8211;Pass and OpenAI Appendix&nbsp;D) remain conditional paper arguments. The earlier one-sixth and one-eighth papers remain conditional on their own hypotheses, and the general <code>Closed</code> and <code>OneStep</code> assumptions in <code>code/counting</code> remain open.</li>
+      <li>These asymptotic upper bounds establish no concrete speed-up at any specified key size. Membership alone is not new at this time bound. No deterministic setup from bare elliptic-curve inputs is given.</li>
     </ul>
   </div>
 
-  <p class="credits">Paper authors (all editions): Diana Sulmone and Astra (GPT-6.2 Astra). Diana Sulmone directed two separately configured AI agent systems; the reviewer system developed the bilinear-filter reduction, and the audit system developed the transfers to Anthropic&#8217;s and Mazor and Pass&#8217;s engines, the polynomial-space construction, the elliptic-curve limitation, the priority search and, building on the reviewer system&#8217;s D.1 follow-up, the extension to every finite field. System coordination: Jarvis, Diana Sulmone&#8217;s self-hosted home AI system. AI coordination: Claude Opus 5.5. AI committee: GPT-6.2 Astra, Gemini&nbsp;4 Carbon and Claude Fable&nbsp;5.2. Wells and Meletiou supplied the bilinear identity; Liu, Zhang and Ren the reduction framework and multiplier; Christopher D. Long the first transfer to fixed-degree extension fields; Anthropic Theorems&nbsp;A and&nbsp;B; Mazor and Pass geographic information retrieval; OpenAI Appendix&nbsp;D. For the earlier papers: Christopher D. Long the variable-group construction; Formalpedia contributors the conditional theorem; Samuel Schlesinger the Cslib Frontier results adapted in Lean.</p>
+  <p class="credits">Version&nbsp;3 authors: Diana Sulmone / Jarvis (self-hosted home AI system). Earlier editions: Diana Sulmone and Astra (GPT-6.2 Astra). Diana Sulmone directed separately configured AI agent systems; the reviewer system developed the bilinear-filter reduction, and the audit system developed the transfers to Anthropic&#8217;s and Mazor and Pass&#8217;s engines, the polynomial-space construction, the elliptic-curve limitation, the priority search, the extension to every finite field, and the Version&nbsp;3 Path&nbsp;B Lean&nbsp;4 formalization above Anthropic&#8217;s Apache-2.0 ETH library. System coordination: Jarvis, Diana Sulmone&#8217;s self-hosted home AI system. AI coordination: Claude Opus 5.5. AI committee: GPT-6.2 Astra, Gemini&nbsp;4 Carbon and Claude Fable&nbsp;5.2. Wells and Meletiou supplied the bilinear identity; Liu, Zhang and Ren the reduction framework and multiplier; Christopher D. Long the first transfer to fixed-degree extension fields; Anthropic the Lean&nbsp;4 ETH formalization; Mazor and Pass geographic information retrieval; OpenAI Appendix&nbsp;D.</p>
 
   <ul class="links">
     <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log">README</a></li>
-    <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.pdf">Bilinear paper (PDF)</a> <span class="pages">15 pages</span></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.pdf">Bilinear paper (PDF)</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log/code/lean-pathb/">Lean&nbsp;4 proof (<code>lean-pathb</code>)</a></li>
     <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/bilinear.tex">Bilinear source</a></li>
     <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/review/bilinear/README.md">Bilinear review record</a></li>
     <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/one-sixth.pdf">One-sixth paper (PDF)</a> <span class="pages">5 pages</span></li>
     <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/paper/paper.pdf">Revision&nbsp;3 (PDF)</a> <span class="pages">6 pages</span></li>
-    <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log/code/counting">Lean code</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log/code/counting">Lean code (counting)</a></li>
     <li><a href="https://github.com/sulmone/ai-research/tree/main/deterministic-discrete-log/notes">Notes</a></li>
     <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/NOVELTY.md">Prior-art search</a></li>
     <li><a href="https://github.com/sulmone/ai-research/blob/main/deterministic-discrete-log/CHECKS.md">Checks</a></li>
+    <li class="top"><a href="#contents">Back to contents</a></li>
+  </ul>
+</article>
+
+<!-- ============ elliptic-interval-sums ============ -->
+<article class="project" id="elliptic-interval-sums" aria-labelledby="elliptic-interval-sums-h">
+  <div class="rail">
+    <span class="st st-proved">unconditional paper result</span>
+    <span class="st st-reviewed">partial Lean 4.35.0; AI-audited</span>
+    <p class="rail-note">Release&nbsp;4.0.0, 5&nbsp;December 2026. AI committee (GPT-6.2 Astra, Gemini&nbsp;4 Carbon, Kimi stand-in) audited the manuscript, all 15 references, and the Lean honesty boundary. Zero human peer review yet.</p>
+    <p class="rail-note topic-note">Unconditional additive combinatorics of short elliptic-curve intervals.</p>
+  </div>
+  <h2 id="elliptic-interval-sums-h">Factorial coverage and additive energy of short elliptic-curve intervals across primes of reduction</h2>
+  <p class="folder-line"><code>elliptic-interval-sums</code> in sulmone/ai-research. Release&nbsp;4.0.0, 5&nbsp;December 2026. Authors: Diana Sulmone / Jarvis (self-hosted home AI system).</p>
+
+  <p>Proves unconditional size, additive-energy, and sumset-coverage estimates on a natural density-one set of reduction primes for a fixed integral Weierstrass elliptic curve <var>E</var>: <var>y</var><sup>2</sup>&nbsp;=&nbsp;<var>x</var><sup>3</sup>&nbsp;+&nbsp;<var>Ax</var>&nbsp;+&nbsp;<var>B</var> and short abscissa interval <var>F</var>&nbsp;=&nbsp;<var>F</var><sub><var>p</var>,1</sub>(&#8970;<var>p</var><sup>1/<var>m</var></sup>&#8971;).</p>
+
+  <div class="rule" role="group" aria-label="Main theorems of elliptic-interval-sums and their basis">
+    <ul class="premises" aria-label="Basis">
+      <li>Fixed integral Weierstrass elliptic curve <var>E</var>: <var>y</var><sup>2</sup>&nbsp;=&nbsp;<var>x</var><sup>3</sup>&nbsp;+&nbsp;<var>Ax</var>&nbsp;+&nbsp;<var>B</var>, short abscissa interval <var>F</var>&nbsp;=&nbsp;<var>F</var><sub><var>p</var>,1</sub>(&#8970;<var>p</var><sup>1/<var>m</var></sup>&#8971;); no GRH, no counting engine <span class="st st-proved">paper proof; partial Lean 4.35.0</span></li>
+    </ul>
+    <div class="bar" aria-hidden="true"></div>
+    <span class="label">elliptic-interval-sums</span>
+    <p class="conclusion">On a natural density-one set of reduction primes <var>p</var>: inverse-polylogarithmic coverage |<var>mF</var>|/|<var>E</var>(F<sub><var>p</var></sub>)|&nbsp;&#8811;&nbsp;(log&nbsp;<var>p</var>)<sup>&#8722;<var>b</var></sup> (with exact critical exponent &#8722;<var>c</var> on the fixed model <var>u</var>&nbsp;=&nbsp;1); exact factorial leading term |<var>mF</var>|&nbsp;=&nbsp;(1&nbsp;+&nbsp;<var>o</var>(1))<var>p</var>/<var>m</var>! with almost all unordered <var>m</var>-multisets unique; a one-extra-summand lower bound; and signed-sum and subset-sum covering lists.</p>
+    <p class="caveat">Unconditional across a natural density-one set of primes of reduction. Does not yield an ECDLP algorithm or runtime improvement, nor a guarantee for a single prescribed prime.</p>
+  </div>
+
+  <div class="checked">
+    <h3>Formalization status (honest partial formalization)</h3>
+    <p>Accompanied by a 35-file Lean&nbsp;4.35.0 partial formalization (<code>EllipticCoverage</code>, Apache-2.0, 0 GPL, 26 checked top-level theorems strictly using <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 <code>admit</code>, 0 custom axioms, 0 <code>native_decide</code>). It mechanizes the core CCDN bucket bounds, Hasse bound (via TauCeti), Stirling and Lambert-W thresholds, dyadic Chebyshev variance, Cauchy&#8211;Schwarz coverage, and density-one diagonalization. Four per-prime and block discharge steps remain open in Lean and rest on the manuscript proofs.</p>
+  </div>
+
+  <div class="checked">
+    <h3>Review status</h3>
+    <p>An AI committee (GPT-6.2 Astra, Gemini&nbsp;4 Carbon, and a Kimi stand-in) audited the manuscript, all 15 references, and the Lean honesty boundary. Zero human peer review yet.</p>
+  </div>
+
+  <div class="limits">
+    <h3>What is not established</h3>
+    <ul>
+      <li>Does <strong>not</strong> yield an ECDLP algorithm or any runtime improvement for elliptic-curve discrete logarithms.</li>
+      <li>Does <strong>not</strong> give a guarantee for a single prescribed prime <var>p</var>; results hold on a natural density-one set of reduction primes.</li>
+      <li>Four per-prime and block discharge steps remain open in the Lean&nbsp;4.35.0 partial formalization and rest on the manuscript proofs.</li>
+      <li>Zero human peer review yet; audited by AI models only.</li>
+    </ul>
+  </div>
+
+  <p class="credits">Authors: Diana Sulmone / Jarvis (self-hosted home AI system). AI committee: GPT-6.2 Astra, Gemini&nbsp;4 Carbon, and Kimi stand-in.</p>
+
+  <ul class="links">
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/elliptic-interval-sums">README</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/elliptic-interval-sums/paper/elliptic_interval_sums.pdf">Paper (PDF)</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/elliptic-interval-sums/code/">Lean&nbsp;4 code</a></li>
     <li class="top"><a href="#contents">Back to contents</a></li>
   </ul>
 </article>
@@ -812,12 +916,69 @@
   </ul>
 </article>
 
+<!-- ============ frobenius-lean-grh ============ -->
+<article class="project" id="frobenius-lean-grh" aria-labelledby="frobenius-lean-grh-h">
+  <div class="rail">
+    <span class="st st-reviewed">2/2 AI committee review</span>
+    <span class="st st-proved">Lean 4.35.0 companion</span>
+    <p class="rail-note">Release&nbsp;4.0.0, 5&nbsp;December 2026. 2/2 AI committee review (<code>ACCEPT WITH CONDITIONS</code>, all conditions applied). No human peer review. Commentary preprint plus Apache-2.0 Lean&nbsp;4.35.0 companion library; proves no new theorem of the first rank.</p>
+    <p class="rail-note topic-note">Commentary and structural reading on the Lean proof of Dirichlet GRH.</p>
+  </div>
+  <h2 id="frobenius-lean-grh-h">Local Frobenius and the Search for a Global Operator in the Lean Proof of Dirichlet GRH</h2>
+  <p class="folder-line"><code>frobenius-lean-grh</code> in sulmone/ai-research. Release&nbsp;4.0.0, 5&nbsp;December 2026. Paper: 47&nbsp;pages; Apache-2.0 Lean&nbsp;4.35.0 companion library (<code>F1</code>, 7&nbsp;files, 28&nbsp;checked declarations). Authors: Diana Sulmone / Jarvis (self-hosted home AI system).</p>
+
+  <p>Examines how far the Stepanov&#8211;Bombieri finite-field Frobenius analogy extends to the Lean proof of GRH for Dirichlet L-functions (<code>lsernau/grh-lean</code>). This is a commentary preprint with a machine-checked Lean&nbsp;4.35.0 companion library; it proves no new theorem of the first rank.</p>
+
+  <div class="rule" role="group" aria-label="Scope and findings of frobenius-lean-grh">
+    <ul class="premises" aria-label="Basis">
+      <li>The Lean proof of GRH for Dirichlet L-functions (<code>lsernau/grh-lean</code>) and the Stepanov&#8211;Bombieri finite-field Frobenius analogy <span class="st st-cited">commentary &amp; reading</span></li>
+      <li>Apache-2.0 Lean&nbsp;4.35.0 companion library (<code>F1</code>, 7&nbsp;files, 28&nbsp;checked declarations strictly using <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 GPL): trivial-family non-regularity and finite-sum slope inequality <span class="st st-proved">Lean 4.35.0 checked</span></li>
+    </ul>
+    <div class="bar" aria-hidden="true"></div>
+    <span class="label">frobenius-lean-grh</span>
+    <p class="conclusion">At inert primes, Frobenius determines the partner in the local jet estimate (reproved from a <var>p</var>-curvature identity, with a Carlitz-factorial mirror in genus&nbsp;0 and a genus-1 computation with bounded defect). Globally, we found no single endomorphism that accounts for the chain of theta lifts or the place-indexed regular family of twists, though global Frobenii enter via Chebotarev&#8217;s theorem and class field theory.</p>
+    <p class="caveat">Commentary preprint plus Apache-2.0 Lean&nbsp;4.35.0 companion library in <code>sulmone/ai-research</code>. Proves no new theorem of the first rank.</p>
+  </div>
+
+  <div class="checked">
+    <h3>Formalization and verification</h3>
+    <p>Includes a standalone Apache-2.0 Lean&nbsp;4.35.0 companion library (<code>F1</code>, 7&nbsp;files, 28&nbsp;checked declarations strictly using <code>[propext, Classical.choice, Quot.sound]</code>, 0 <code>sorry</code>, 0 GPL) verifying that the trivial family of twists is not regular (specializing upstream theorems of <code>lsernau/grh-lean</code>) and checking the core finite-sum slope inequality. A 32-file <code>SHA256SUMS</code> manifest covers every file in the project folder.</p>
+  </div>
+
+  <div class="checked">
+    <h3>Review status</h3>
+    <p>Passed 2/2 AI committee review (<code>ACCEPT WITH CONDITIONS</code>, with all conditions applied). No human peer review.</p>
+  </div>
+
+  <div class="limits">
+    <h3>What is not established</h3>
+    <ul>
+      <li>Proves no new theorem of the first rank; this is a commentary and structural reading of the Lean proof of Dirichlet GRH and the Stepanov&#8211;Bombieri analogy.</li>
+      <li>Globally, we found no single endomorphism that accounts for the chain of theta lifts or the place-indexed regular family of twists.</li>
+      <li>The Lean&nbsp;4.35.0 companion library checks the trivial-family obstruction and finite-sum slope inequality (28&nbsp;declarations); the local <var>p</var>-curvature, genus-0, and genus-1 computations are paper proofs.</li>
+      <li>No human peer review; reviewed by a two-seat AI committee only.</li>
+    </ul>
+  </div>
+
+  <p class="credits">Authors: Diana Sulmone / Jarvis (self-hosted home AI system). Date: 5&nbsp;December 2026.</p>
+
+  <ul class="links">
+    <li><a href="https://github.com/sulmone/ai-research/tree/main/frobenius-lean-grh">Project folder</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/frobenius-lean-grh/README.md">README</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/frobenius-lean-grh/paper/frobenius_lean_grh.pdf">Paper (PDF)</a> <span class="pages">47 pages</span></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/frobenius-lean-grh/paper/main.tex">Paper source (TeX)</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/frobenius-lean-grh/code/README.md">Lean&nbsp;4 code (<code>F1</code>)</a></li>
+    <li><a href="https://github.com/sulmone/ai-research/blob/main/frobenius-lean-grh/SHA256SUMS">Checksums (32&nbsp;files)</a></li>
+    <li class="top"><a href="#contents">Back to contents</a></li>
+  </ul>
+</article>
+
 </main>
 
 <footer class="foot">
   <p>Code and papers: <a href="https://github.com/sulmone/ai-research">sulmone/ai-research</a> (Apache License&nbsp;2.0) and <a href="https://github.com/sulmone/ai-research-gpl">sulmone/ai-research-gpl</a> (GNU GPL v3.0; vendored files keep their upstream licences and notices). The content of this site, including its figures, is under the Apache License&nbsp;2.0.</p>
   <p>Cite as: <a href="https://doi.org/10.5281/zenodo.24670213">doi:10.5281/zenodo.24670213</a> (Zenodo archive of the repository; this DOI always resolves to the latest release). The factoring paper is also on Hexagon as <a href="https://hexagonmath.org/2611.01427">hexagon:2611.01427</a>.</p>
-  <p>The status shown here reflects the release. The repositories are the source of truth. Last updated 2026-11-30 (UTC).</p>
+  <p>The status shown here reflects the release. The repositories are the source of truth. Last updated 2026-12-05 (UTC).</p>
 </footer>
 
 </div>
